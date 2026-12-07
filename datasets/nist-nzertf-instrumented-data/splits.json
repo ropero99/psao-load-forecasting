@@ -1,0 +1,248 @@
+{
+ "slug": "nist-nzertf-instrumented-data",
+ "version": 1,
+ "decided": "2026-11-20",
+ "decided_by": "operator",
+ "files": [
+  {
+   "path": "datasets/nist-nzertf-instrumented-data/extracted/nzertf-Y1-hourly.csv",
+   "year": "Y1",
+   "sha256": "d03c93731c79e4c42ee62c20c129bd15d87d6a41fa52c3247b06c3283212464c",
+   "rows": 8761
+  },
+  {
+   "path": "datasets/nist-nzertf-instrumented-data/extracted/nzertf-Y2-hourly.csv",
+   "year": "Y2",
+   "sha256": "72025b0c29ae790b3fe8a0e8bb5e26836a5f431e8d4fb2d40fdccdd50bfb1cb5",
+   "rows": 8760
+  }
+ ],
+ "timezone": "local time with the published UTC offset (-04:00 / -05:00, DST observed); block sizes are counted in rows = hours of UTC elapsed time",
+ "row_index": "0-based data rows of the CSV, header excluded, bounds inclusive",
+ "method": "chronological blocks train, validation, test per year; the two years are separate cases and never pooled; masks stay columns, no row is deleted",
+ "derivation": "the proportions of the Campus preparation (4824/576/1152 over 6552 h, 73.6/8.8/17.6 per cent) rounded to whole days of 8760 h",
+ "cases": {
+  "Y1": {
+   "file": "datasets/nist-nzertf-instrumented-data/extracted/nzertf-Y1-hourly.csv",
+   "rule": "chronological, whole 24-h units: train 6456 h (269 d), validation 768 h (32 d), test 1536 h (64 d)",
+   "blocks": {
+    "train": {
+     "start": "2013-07-01 00:00:00-04:00",
+     "end": "2014-03-26 23:00:00-04:00",
+     "start_utc": "2013-07-01T04:00:00+00:00",
+     "end_utc": "2014-03-27T03:00:00+00:00",
+     "row_first": 0,
+     "row_last": 6455,
+     "days_of_24h": 269,
+     "rows": 6456,
+     "masks": {
+      "gap_flag": {
+       "flagged": 113,
+       "usable": 6343
+      },
+      "declared_gap": {
+       "flagged": 120,
+       "usable": 6336
+      },
+      "neg_power_flag": {
+       "flagged": 0,
+       "usable": 6456
+      },
+      "sentinel_flag": {
+       "flagged": 15,
+       "usable": 6441
+      }
+     },
+     "NA_outdoor_temp_C": 73,
+     "NA_hp_total_W": 113,
+     "usable_all_masks_clear": 6292,
+     "usable_not_NA_not_sentinel_not_negative": 6328
+    },
+    "validation": {
+     "start": "2014-03-27 00:00:00-04:00",
+     "end": "2014-04-27 23:00:00-04:00",
+     "start_utc": "2014-03-27T04:00:00+00:00",
+     "end_utc": "2014-04-28T03:00:00+00:00",
+     "row_first": 6456,
+     "row_last": 7223,
+     "days_of_24h": 32,
+     "rows": 768,
+     "masks": {
+      "gap_flag": {
+       "flagged": 0,
+       "usable": 768
+      },
+      "declared_gap": {
+       "flagged": 0,
+       "usable": 768
+      },
+      "neg_power_flag": {
+       "flagged": 0,
+       "usable": 768
+      },
+      "sentinel_flag": {
+       "flagged": 0,
+       "usable": 768
+      }
+     },
+     "NA_outdoor_temp_C": 0,
+     "NA_hp_total_W": 0,
+     "usable_all_masks_clear": 768,
+     "usable_not_NA_not_sentinel_not_negative": 768
+    },
+    "test": {
+     "start": "2014-04-28 00:00:00-04:00",
+     "end": "2014-06-30 23:00:00-04:00",
+     "start_utc": "2014-04-28T04:00:00+00:00",
+     "end_utc": "2014-07-01T03:00:00+00:00",
+     "row_first": 7224,
+     "row_last": 8759,
+     "days_of_24h": 64,
+     "rows": 1536,
+     "masks": {
+      "gap_flag": {
+       "flagged": 16,
+       "usable": 1520
+      },
+      "declared_gap": {
+       "flagged": 0,
+       "usable": 1536
+      },
+      "neg_power_flag": {
+       "flagged": 0,
+       "usable": 1536
+      },
+      "sentinel_flag": {
+       "flagged": 0,
+       "usable": 1536
+      }
+     },
+     "NA_outdoor_temp_C": 16,
+     "NA_hp_total_W": 15,
+     "usable_all_masks_clear": 1520,
+     "usable_not_NA_not_sentinel_not_negative": 1520
+    }
+   },
+   "dropped": {
+    "row": 8760,
+    "timestamp": "2014-07-01 00:00:00-04:00",
+    "reason": "closing stamp of the source, dropped by the operator's rule so that the year has 8760 rows (the CSV is not modified)"
+   },
+   "total_rows_in_blocks": 8760,
+   "block_edges_on_local_midnight": {
+    "train": true,
+    "validation": true,
+    "test": true
+   }
+  },
+  "Y2": {
+   "file": "datasets/nist-nzertf-instrumented-data/extracted/nzertf-Y2-hourly.csv",
+   "rule": "chronological, whole 24-h units: train 6456 h (269 d), validation 768 h (32 d), test 1536 h (64 d)",
+   "blocks": {
+    "train": {
+     "start": "2015-02-01 00:00:00-05:00",
+     "end": "2015-10-28 00:00:00-04:00",
+     "start_utc": "2015-02-01T05:00:00+00:00",
+     "end_utc": "2015-10-28T04:00:00+00:00",
+     "row_first": 0,
+     "row_last": 6455,
+     "days_of_24h": 269,
+     "rows": 6456,
+     "masks": {
+      "gap_flag": {
+       "flagged": 73,
+       "usable": 6383
+      },
+      "declared_gap": {
+       "flagged": 120,
+       "usable": 6336
+      },
+      "neg_power_flag": {
+       "flagged": 224,
+       "usable": 6232
+      },
+      "sentinel_flag": {
+       "flagged": 0,
+       "usable": 6456
+      }
+     },
+     "NA_outdoor_temp_C": 72,
+     "NA_hp_total_W": 73,
+     "usable_all_masks_clear": 6111,
+     "usable_not_NA_not_sentinel_not_negative": 6159
+    },
+    "validation": {
+     "start": "2015-10-28 01:00:00-04:00",
+     "end": "2015-11-28 23:00:00-05:00",
+     "start_utc": "2015-10-28T05:00:00+00:00",
+     "end_utc": "2015-11-29T04:00:00+00:00",
+     "row_first": 6456,
+     "row_last": 7223,
+     "days_of_24h": 32,
+     "rows": 768,
+     "masks": {
+      "gap_flag": {
+       "flagged": 1,
+       "usable": 767
+      },
+      "declared_gap": {
+       "flagged": 0,
+       "usable": 768
+      },
+      "neg_power_flag": {
+       "flagged": 0,
+       "usable": 768
+      },
+      "sentinel_flag": {
+       "flagged": 0,
+       "usable": 768
+      }
+     },
+     "NA_outdoor_temp_C": 0,
+     "NA_hp_total_W": 1,
+     "usable_all_masks_clear": 767,
+     "usable_not_NA_not_sentinel_not_negative": 767
+    },
+    "test": {
+     "start": "2015-11-29 00:00:00-05:00",
+     "end": "2016-01-31 23:00:00-05:00",
+     "start_utc": "2015-11-29T05:00:00+00:00",
+     "end_utc": "2016-02-01T04:00:00+00:00",
+     "row_first": 7224,
+     "row_last": 8759,
+     "days_of_24h": 64,
+     "rows": 1536,
+     "masks": {
+      "gap_flag": {
+       "flagged": 15,
+       "usable": 1521
+      },
+      "declared_gap": {
+       "flagged": 0,
+       "usable": 1536
+      },
+      "neg_power_flag": {
+       "flagged": 19,
+       "usable": 1517
+      },
+      "sentinel_flag": {
+       "flagged": 0,
+       "usable": 1536
+      }
+     },
+     "NA_outdoor_temp_C": 15,
+     "NA_hp_total_W": 15,
+     "usable_all_masks_clear": 1502,
+     "usable_not_NA_not_sentinel_not_negative": 1502
+    }
+   },
+   "dropped": null,
+   "total_rows_in_blocks": 8760,
+   "block_edges_on_local_midnight": {
+    "train": true,
+    "validation": false,
+    "test": true
+   }
+  }
+ }
+}

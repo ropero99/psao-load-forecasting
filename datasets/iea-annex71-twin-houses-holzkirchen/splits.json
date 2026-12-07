@@ -1,0 +1,334 @@
+{
+ "slug": "iea-annex71-twin-houses-holzkirchen",
+ "version": 1,
+ "decided": "2026-11-20",
+ "decided_by": "operator",
+ "files": [
+  {
+   "path": "datasets/iea-annex71-twin-houses-holzkirchen/extracted/annex71-N2-hourly.csv",
+   "house": "N2",
+   "sha256": "6fdac5bc289dbf6c163293a09f058491376ad4594f37c9ef3141233d012737fe",
+   "rows": 4229
+  },
+  {
+   "path": "datasets/iea-annex71-twin-houses-holzkirchen/extracted/annex71-O5-hourly.csv",
+   "house": "O5",
+   "sha256": "a42b4da63ebd5362e968dc331c07386b069d2a041f651c08994ec30d83d9b8f5",
+   "rows": 4229
+  }
+ ],
+ "timezone": "naive CET (UTC+1, no DST), as the CSV timestamp_cet column",
+ "row_index": "0-based data rows of the CSV, header excluded, bounds inclusive",
+ "method": "chronological blocks train, validation, test per house; N2 by experiment phases of Table 17, O5 by row proportions inside the extended segment; masks stay columns, no row is deleted",
+ "mask_note": "the coheating rows of the main segment are inside N2 train and are all masked by excl_blind_na (279 of 284 blind-NaN hours)",
+ "phase_edges_checked_against": "Table 17 of 01_Experimental specification BESmodVAL_annex71_final_v1_0.pdf (End row), 2026-11-20: no edge differs",
+ "cases": {
+  "N2": {
+   "file": "datasets/iea-annex71-twin-houses-holzkirchen/extracted/annex71-N2-hourly.csv",
+   "rule": "by experiment phases, chronological",
+   "blocks": {
+    "train": {
+     "start": "2018-12-07 19:00",
+     "end": "2019-03-01 00:00",
+     "row_first": 0,
+     "row_last": 1997,
+     "rows": 1998,
+     "masks": {
+      "excl_o5_simulated": {
+       "flagged": 0,
+       "usable": 1998
+      },
+      "excl_prbs": {
+       "flagged": 0,
+       "usable": 1998
+      },
+      "excl_blind_na": {
+       "flagged": 284,
+       "usable": 1714
+      },
+      "excl_missing_26h": {
+       "flagged": 0,
+       "usable": 1998
+      },
+      "excl_any": {
+       "flagged": 284,
+       "usable": 1714
+      },
+      "o5_scope_flag": {
+       "flagged": 0,
+       "usable": 1998
+      }
+     },
+     "usable_after_excl_any": 1714,
+     "usable_after_excl_any_with_heat_and_Tair_non_NA": 1714,
+     "usable_after_excl_any_with_heat_gt_0": 1465,
+     "heat_total_W_NA_rows": 0,
+     "by_phase": {
+      "coheating": 279,
+      "user1": 1057,
+      "user2": 662
+     }
+    },
+    "validation": {
+     "start": "2019-03-18 19:00",
+     "end": "2019-03-30 22:00",
+     "row_first": 1998,
+     "row_last": 2289,
+     "rows": 292,
+     "masks": {
+      "excl_o5_simulated": {
+       "flagged": 0,
+       "usable": 292
+      },
+      "excl_prbs": {
+       "flagged": 0,
+       "usable": 292
+      },
+      "excl_blind_na": {
+       "flagged": 0,
+       "usable": 292
+      },
+      "excl_missing_26h": {
+       "flagged": 0,
+       "usable": 292
+      },
+      "excl_any": {
+       "flagged": 0,
+       "usable": 292
+      },
+      "o5_scope_flag": {
+       "flagged": 0,
+       "usable": 292
+      }
+     },
+     "usable_after_excl_any": 292,
+     "usable_after_excl_any_with_heat_and_Tair_non_NA": 292,
+     "usable_after_excl_any_with_heat_gt_0": 256,
+     "heat_total_W_NA_rows": 0,
+     "by_phase": {
+      "reinit": 88,
+      "user3": 204
+     }
+    },
+    "test": {
+     "start": "2019-03-30 23:00",
+     "end": "2019-04-25 10:00",
+     "row_first": 2290,
+     "row_last": 2901,
+     "rows": 612,
+     "masks": {
+      "excl_o5_simulated": {
+       "flagged": 0,
+       "usable": 612
+      },
+      "excl_prbs": {
+       "flagged": 0,
+       "usable": 612
+      },
+      "excl_blind_na": {
+       "flagged": 0,
+       "usable": 612
+      },
+      "excl_missing_26h": {
+       "flagged": 0,
+       "usable": 612
+      },
+      "excl_any": {
+       "flagged": 0,
+       "usable": 612
+      },
+      "o5_scope_flag": {
+       "flagged": 0,
+       "usable": 612
+      }
+     },
+     "usable_after_excl_any": 612,
+     "usable_after_excl_any_with_heat_and_Tair_non_NA": 612,
+     "usable_after_excl_any_with_heat_gt_0": 409,
+     "heat_total_W_NA_rows": 0,
+     "by_phase": {
+      "user3": 612
+     }
+    }
+   },
+   "unused": [
+    {
+     "reason": "unused: no heating or PRBS excluded (free_prbs, free_float, tracer_gas phases)",
+     "rows": 1327,
+     "row_ranges": [
+      [
+       2902,
+       4228
+      ]
+     ],
+     "by_phase": {
+      "free_prbs": 756,
+      "free_float": 537,
+      "tracer_gas": 34
+     }
+    }
+   ],
+   "total_rows": 4229
+  },
+  "O5": {
+   "file": "datasets/iea-annex71-twin-houses-holzkirchen/extracted/annex71-O5-hourly.csv",
+   "rule": "extended segment only (reinit + user3), chronological 60/15/25 per cent by rows (documented fallback)",
+   "blocks": {
+    "train": {
+     "start": "2019-03-18 19:00",
+     "end": "2019-04-10 08:00",
+     "row_first": 1998,
+     "row_last": 2539,
+     "rows": 542,
+     "masks": {
+      "excl_o5_simulated": {
+       "flagged": 0,
+       "usable": 542
+      },
+      "excl_prbs": {
+       "flagged": 0,
+       "usable": 542
+      },
+      "excl_blind_na": {
+       "flagged": 0,
+       "usable": 542
+      },
+      "excl_missing_26h": {
+       "flagged": 0,
+       "usable": 542
+      },
+      "excl_any": {
+       "flagged": 0,
+       "usable": 542
+      },
+      "o5_scope_flag": {
+       "flagged": 0,
+       "usable": 542
+      }
+     },
+     "usable_after_excl_any": 542,
+     "usable_after_excl_any_with_heat_and_Tair_non_NA": 542,
+     "usable_after_excl_any_with_heat_gt_0": 399,
+     "heat_total_W_NA_rows": 0,
+     "by_phase": {
+      "reinit": 88,
+      "user3": 454
+     }
+    },
+    "validation": {
+     "start": "2019-04-10 09:00",
+     "end": "2019-04-16 00:00",
+     "row_first": 2540,
+     "row_last": 2675,
+     "rows": 136,
+     "masks": {
+      "excl_o5_simulated": {
+       "flagged": 0,
+       "usable": 136
+      },
+      "excl_prbs": {
+       "flagged": 0,
+       "usable": 136
+      },
+      "excl_blind_na": {
+       "flagged": 0,
+       "usable": 136
+      },
+      "excl_missing_26h": {
+       "flagged": 0,
+       "usable": 136
+      },
+      "excl_any": {
+       "flagged": 0,
+       "usable": 136
+      },
+      "o5_scope_flag": {
+       "flagged": 0,
+       "usable": 136
+      }
+     },
+     "usable_after_excl_any": 136,
+     "usable_after_excl_any_with_heat_and_Tair_non_NA": 136,
+     "usable_after_excl_any_with_heat_gt_0": 119,
+     "heat_total_W_NA_rows": 0,
+     "by_phase": {
+      "user3": 136
+     }
+    },
+    "test": {
+     "start": "2019-04-16 01:00",
+     "end": "2019-04-25 10:00",
+     "row_first": 2676,
+     "row_last": 2901,
+     "rows": 226,
+     "masks": {
+      "excl_o5_simulated": {
+       "flagged": 0,
+       "usable": 226
+      },
+      "excl_prbs": {
+       "flagged": 0,
+       "usable": 226
+      },
+      "excl_blind_na": {
+       "flagged": 0,
+       "usable": 226
+      },
+      "excl_missing_26h": {
+       "flagged": 0,
+       "usable": 226
+      },
+      "excl_any": {
+       "flagged": 0,
+       "usable": 226
+      },
+      "o5_scope_flag": {
+       "flagged": 0,
+       "usable": 226
+      }
+     },
+     "usable_after_excl_any": 226,
+     "usable_after_excl_any_with_heat_and_Tair_non_NA": 226,
+     "usable_after_excl_any_with_heat_gt_0": 78,
+     "heat_total_W_NA_rows": 0,
+     "by_phase": {
+      "user3": 226
+     }
+    }
+   },
+   "unused": [
+    {
+     "reason": "unused: main experiment out of scope for O5 (o5_scope_flag; coheating masked by excl_blind_na)",
+     "rows": 1998,
+     "row_ranges": [
+      [
+       0,
+       1997
+      ]
+     ],
+     "by_phase": {
+      "coheating": 279,
+      "user1": 1057,
+      "user2": 662
+     }
+    },
+    {
+     "reason": "unused: no heating or PRBS excluded (free_prbs, free_float, tracer_gas phases)",
+     "rows": 1327,
+     "row_ranges": [
+      [
+       2902,
+       4228
+      ]
+     ],
+     "by_phase": {
+      "free_prbs": 756,
+      "free_float": 537,
+      "tracer_gas": 34
+     }
+    }
+   ],
+   "total_rows": 4229
+  }
+ }
+}

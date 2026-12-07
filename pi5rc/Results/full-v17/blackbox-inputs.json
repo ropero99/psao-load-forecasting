@@ -1,0 +1,14 @@
+{
+ "day_ahead": {
+  "dlinear": "the 168 hours of consumption of the group before the origin; no temperature and no calendar",
+  "lightgbm": "the consumption of the group up to the origin (its last three values, the same hour yesterday and last week, the mean of the last 24 hours), the outdoor temperature at the target hour and at the origin, the step and a calendar encoding (hour of day and weekday) of the target hour",
+  "mlp_data_only_simple": "the 168 hours of consumption of the group before the origin and the outdoor temperature over the 24 hours of the horizon; no calendar encoding, no schedule indicator o_k (DLinear receives neither), no physics output and no other circuit",
+  "persistence": "the consumption of the group at the same hour of the previous day"
+ },
+ "one_step": {
+  "dlinear": "the 168 hours of consumption of the group before the target hour; no temperature and no calendar",
+  "lightgbm": "the consumption of the group up to the hour before the target (its last three values, the same hour yesterday and last week, the mean of the last 24 hours), the outdoor temperature at the target hour and at the last known hour, the step and a calendar encoding (hour of day and weekday) of the target hour",
+  "mlp_data_only_simple": "the 168 hours of consumption of the group before the target hour and the outdoor temperature at the target hour; no calendar encoding, no schedule indicator o_k (DLinear receives neither), no physics output and no other circuit",
+  "persistence": "the consumption of the group at the previous hour"
+ }
+}

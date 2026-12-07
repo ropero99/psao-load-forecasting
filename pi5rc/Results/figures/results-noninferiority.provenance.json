@@ -1,0 +1,19 @@
+{
+  "run": "pi5rc-v18 at 0d5c7b243c5153d3f2d7f6b8ac22262f363c14f3: Diebold-Mariano non-inferiority contrasts of E10, E12 and E14 (significance_full.json) and the E14.d ablation (full-v23)",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "3d27287b782d966ecd19ddc2f5f07ce85699eae7a145f4aff3296c196e94073f"
+  },
+  "inputs": [
+    {
+      "path": "pi5rc/Results/significance_full.json",
+      "sha256": "8ad95606f7eb2e85838e4494e690fc0173eeb53020e199501fc42f8560910de2"
+    },
+    {
+      "path": "pi5rc/Results/full-v23/e14.json",
+      "sha256": "36090b6f2b4b5f40cfdf55fd7246096c4149a784c3dd7c30d44e2f019e8b28b2"
+    }
+  ],
+  "figureKind": "plot",
+  "printedWidthFraction": 1.0
+}

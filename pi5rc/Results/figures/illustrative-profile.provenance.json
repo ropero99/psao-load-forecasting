@@ -1,0 +1,19 @@
+{
+  "run": "pi5rc-v18 at bcbe65506a80afcc111e78b81989e6f73db1f542: Kalman grey-box profile log-likelihood of the time constant with its 95 % interval and the reading-rule interval (E12 full-v22), from Results/illustrative/profile.json",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2945c2dc80b59518648bd22a285145622f052eac7fb2797f2800136172fc6350"
+  },
+  "inputs": [
+    {
+      "path": "pi5rc/Results/illustrative/profile.json",
+      "sha256": "90b88a0354dfa116beeab55a24ee4bc4618868d9bb0c9d8d2ee4821fe549df28"
+    },
+    {
+      "path": "pi5rc/Results/full-v22/e12.json",
+      "sha256": "4945879659fb39f2c1d2b3fc91bb784a8a6cab2c7eb12fd4c390958da09375e6"
+    }
+  ],
+  "figureKind": "plot",
+  "printedWidthFraction": 1.0
+}

@@ -1,0 +1,1630 @@
+{
+ "code_stamp": "601c24e0b1",
+ "dataset": "campus",
+ "draws": 1,
+ "experiment": "E11",
+ "exploratory": true,
+ "levels": {
+  "C": {
+   "by_group": {
+    "A": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.07770784674121207,
+       "calendar": 0.8678457906424907,
+       "thermal_memory": 0.0009401121977029161,
+       "weather_direct": 0.05350625041859422
+      },
+      "level_shift_supplied_by_memory": -1.1637608684517549,
+      "mean_abs": {
+       "assimilated_correction": 1.022043276105301,
+       "calendar": 15.119141275042681,
+       "thermal_memory": 16.114465091396013,
+       "weather_direct": 2.6029537950047175
+      },
+      "measured_level_shift": -0.038107380026948245,
+      "test_std": {
+       "assimilated_correction": 0.6836330685907624,
+       "calendar": 2.615345816588216,
+       "thermal_memory": 0.026549785856609925,
+       "weather_direct": 0.28653018287616194
+      },
+      "weather_share": 0.054446362616297136
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.21261953661833297,
+       "calendar": 0.7423286727670473,
+       "thermal_memory": 0.0010733815957240911,
+       "weather_direct": 0.04397840901889541
+      },
+      "level_shift_supplied_by_memory": -1.1637608684517549,
+      "mean_abs": {
+       "assimilated_correction": 1.4113639436674086,
+       "calendar": 15.119141275042681,
+       "thermal_memory": 16.114465091396013,
+       "weather_direct": 2.6029537950047175
+      },
+      "measured_level_shift": -0.038107380026948245,
+      "test_std": {
+       "assimilated_correction": 1.405982958164314,
+       "calendar": 2.615345816588216,
+       "thermal_memory": 0.026549785856609925,
+       "weather_direct": 0.28653018287616194
+      },
+      "weather_share": 0.0450517906146195
+     }
+    },
+    "C": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.10022908725084846,
+       "calendar": 0.8293095955211438,
+       "thermal_memory": -0.0013366031568911936,
+       "weather_direct": 0.07179792038489906
+      },
+      "level_shift_supplied_by_memory": 4.489151449877696,
+      "mean_abs": {
+       "assimilated_correction": 5.631399986245778,
+       "calendar": 58.876056016870685,
+       "thermal_memory": 62.16077227728382,
+       "weather_direct": 6.488453334028922
+      },
+      "measured_level_shift": -0.5613168190298516,
+      "test_std": {
+       "assimilated_correction": 1.3239032819377086,
+       "calendar": 4.418492628727071,
+       "thermal_memory": 0.10241451908475392,
+       "weather_direct": 0.7142415374220581
+      },
+      "weather_share": 0.07046131722800786
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.20964520217567612,
+       "calendar": 0.7325856422528675,
+       "thermal_memory": -0.0014719121937995855,
+       "weather_direct": 0.05924106776525589
+      },
+      "level_shift_supplied_by_memory": 4.489151449877696,
+      "mean_abs": {
+       "assimilated_correction": 5.793656274254341,
+       "calendar": 58.876056016870685,
+       "thermal_memory": 62.16077227728382,
+       "weather_direct": 6.488453334028922
+      },
+      "measured_level_shift": -0.5613168190298516,
+      "test_std": {
+       "assimilated_correction": 2.3548523783275406,
+       "calendar": 4.418492628727071,
+       "thermal_memory": 0.10241451908475392,
+       "weather_direct": 0.7142415374220581
+      },
+      "weather_share": 0.0577691555714563
+     }
+    },
+    "L": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.14799783902039632,
+       "calendar": 0.21203806283828946,
+       "thermal_memory": 0.00366471424399439,
+       "weather_direct": 0.6362993838973198
+      },
+      "level_shift_supplied_by_memory": 7.082921405074046,
+      "mean_abs": {
+       "assimilated_correction": 2.201153207302946,
+       "calendar": 177.15699064702721,
+       "thermal_memory": 161.09006895069382,
+       "weather_direct": 56.647825027771695
+      },
+      "measured_level_shift": 7.170755795112974,
+      "test_std": {
+       "assimilated_correction": 3.139615870947525,
+       "calendar": 2.8062788333171436,
+       "thermal_memory": 0.5829344953126432,
+       "weather_direct": 6.235727924135064
+      },
+      "weather_share": 0.6399640981413142
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.3813520810955471,
+       "calendar": 0.1444167715991533,
+       "thermal_memory": 0.002393240108437219,
+       "weather_direct": 0.4718379071968623
+      },
+      "level_shift_supplied_by_memory": 7.082921405074046,
+      "mean_abs": {
+       "assimilated_correction": 4.431175934068656,
+       "calendar": 177.15699064702721,
+       "thermal_memory": 161.09006895069382,
+       "weather_direct": 56.647825027771695
+      },
+      "measured_level_shift": 7.170755795112974,
+      "test_std": {
+       "assimilated_correction": 6.283347300081526,
+       "calendar": 2.8062788333171436,
+       "thermal_memory": 0.5829344953126432,
+       "weather_direct": 6.235727924135064
+      },
+      "weather_share": 0.4742311473052995
+     }
+    },
+    "S": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.4876570895458351,
+       "calendar": 0.17287081580786604,
+       "thermal_memory": -0.002540946519723706,
+       "weather_direct": 0.34201304116602255
+      },
+      "level_shift_supplied_by_memory": 0.7135631863884662,
+      "mean_abs": {
+       "assimilated_correction": 0.8544757871484643,
+       "calendar": 10.127266973566194,
+       "thermal_memory": 9.880628717873858,
+       "weather_direct": 6.799040867026232
+      },
+      "measured_level_shift": 1.3260756007721808,
+      "test_std": {
+       "assimilated_correction": 1.0667474566499564,
+       "calendar": 0.44991894288513223,
+       "thermal_memory": 0.016279074427874483,
+       "weather_direct": 0.7484306585657217
+      },
+      "weather_share": 0.33947209464629885
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.6291657396021917,
+       "calendar": 0.12819180930433746,
+       "thermal_memory": -0.002176103764836795,
+       "weather_direct": 0.2448185548583077
+      },
+      "level_shift_supplied_by_memory": 0.7135631863884662,
+      "mean_abs": {
+       "assimilated_correction": 1.2253179174847988,
+       "calendar": 10.127266973566194,
+       "thermal_memory": 9.880628717873858,
+       "weather_direct": 6.799040867026232
+      },
+      "measured_level_shift": 1.3260756007721808,
+      "test_std": {
+       "assimilated_correction": 1.490128665212301,
+       "calendar": 0.44991894288513223,
+       "thermal_memory": 0.016279074427874483,
+       "weather_direct": 0.7484306585657217
+      },
+      "weather_share": 0.2426424510934709
+     }
+    }
+   },
+   "regime": {
+    "A": "scheduled",
+    "C": "scheduled",
+    "L": "always_conditioned",
+    "S": "always_conditioned"
+   }
+  },
+  "T": {
+   "by_kind": {
+    "always": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.001298592047172382,
+       "calendar": 0.07078313077822011,
+       "thermal_memory": 0.130684255530731,
+       "weather_direct": 0.7972340216438766
+      },
+      "level_shift_supplied_by_memory": -0.04816257773863667,
+      "mean_abs": {
+       "assimilated_correction": 0.01451147501283688,
+       "calendar": 15.376624176370361,
+       "thermal_memory": 5.929921099696686,
+       "weather_direct": 13.476409440767933
+      },
+      "measured_level_shift": -0.17818940869631295,
+      "test_std": {
+       "assimilated_correction": 0.020395329438801037,
+       "calendar": 0.17604623108054238,
+       "thermal_memory": 0.2854595381899931,
+       "weather_direct": 1.3066509101495416
+      },
+      "weather_share": 0.9279182771746076,
+      "worlds": 12
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.00550950056205762,
+       "calendar": 0.07069151690642801,
+       "thermal_memory": 0.12976700826793494,
+       "weather_direct": 0.7940319742635794
+      },
+      "level_shift_supplied_by_memory": -0.04816257773863667,
+      "mean_abs": {
+       "assimilated_correction": 0.05815833638984602,
+       "calendar": 15.376624176370361,
+       "thermal_memory": 5.929921099696686,
+       "weather_direct": 13.476409440767933
+      },
+      "measured_level_shift": -0.17818940869631295,
+      "test_std": {
+       "assimilated_correction": 0.07863186043235841,
+       "calendar": 0.17604623108054238,
+       "thermal_memory": 0.2854595381899931,
+       "weather_direct": 1.3066509101495416
+      },
+      "weather_share": 0.9237989825315144,
+      "worlds": 12
+     }
+    },
+    "scheduled": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.0015164831122406255,
+       "calendar": 0.9127152279830205,
+       "thermal_memory": 0.005095393328049904,
+       "weather_direct": 0.08370586180117008
+      },
+      "level_shift_supplied_by_memory": -0.03721711577711436,
+      "mean_abs": {
+       "assimilated_correction": 0.19272284403105566,
+       "calendar": 6.287168201128828,
+       "thermal_memory": 3.9157441164764184,
+       "weather_direct": 4.53222965470521
+      },
+      "measured_level_shift": -0.09739217152038256,
+      "test_std": {
+       "assimilated_correction": 0.254269466075134,
+       "calendar": 2.443725995079271,
+       "thermal_memory": 0.17334472185377833,
+       "weather_direct": 0.43801527379569677
+      },
+      "weather_share": 0.08880125512921999,
+      "worlds": 12
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.010644425017972312,
+       "calendar": 0.89876116515177,
+       "thermal_memory": 0.006706577262627484,
+       "weather_direct": 0.08388783256763029
+      },
+      "level_shift_supplied_by_memory": -0.03721711577711436,
+      "mean_abs": {
+       "assimilated_correction": 0.4487957812463315,
+       "calendar": 6.287168201128828,
+       "thermal_memory": 3.9157441164764184,
+       "weather_direct": 4.53222965470521
+      },
+      "measured_level_shift": -0.09739217152038256,
+      "test_std": {
+       "assimilated_correction": 0.5738669115344783,
+       "calendar": 2.443725995079271,
+       "thermal_memory": 0.17334472185377833,
+       "weather_direct": 0.43801527379569677
+      },
+      "weather_share": 0.09059440983025778,
+      "worlds": 12
+     }
+    }
+   },
+   "by_world": {
+    "always-93100": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.0010466835405959216,
+       "calendar": 0.07081376954490787,
+       "thermal_memory": 0.2958700678138191,
+       "weather_direct": 0.6322694791006772
+      },
+      "level_shift_supplied_by_memory": -0.05124886732664535,
+      "mean_abs": {
+       "assimilated_correction": 0.015125367991393147,
+       "calendar": 11.345491623450703,
+       "thermal_memory": 7.005299305826232,
+       "weather_direct": 7.467950377693244
+      },
+      "measured_level_shift": -0.1271154031409143,
+      "test_std": {
+       "assimilated_correction": 0.01988824787808017,
+       "calendar": 0.18724969188482923,
+       "thermal_memory": 0.4558265221201828,
+       "weather_direct": 0.7586816299787646
+      },
+      "weather_share": 0.9281395469144963
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.006033224586985873,
+       "calendar": 0.07010404921759271,
+       "thermal_memory": 0.2948054694816254,
+       "weather_direct": 0.6290572567137961
+      },
+      "level_shift_supplied_by_memory": -0.05124886732664535,
+      "mean_abs": {
+       "assimilated_correction": 0.053978079664443075,
+       "calendar": 11.345491623450703,
+       "thermal_memory": 7.005299305826232,
+       "weather_direct": 7.467950377693244
+      },
+      "measured_level_shift": -0.1271154031409143,
+      "test_std": {
+       "assimilated_correction": 0.07193073497899743,
+       "calendar": 0.18724969188482923,
+       "thermal_memory": 0.4558265221201828,
+       "weather_direct": 0.7586816299787646
+      },
+      "weather_share": 0.9238627261954215
+     }
+    },
+    "always-93101": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.009474476735763461,
+       "calendar": 0.05608217312627354,
+       "thermal_memory": 0.14134213538915966,
+       "weather_direct": 0.7931012147488034
+      },
+      "level_shift_supplied_by_memory": 0.10537035121262761,
+      "mean_abs": {
+       "assimilated_correction": 0.03315623378149651,
+       "calendar": 18.06338579902983,
+       "thermal_memory": 6.562459318208994,
+       "weather_direct": 16.183860907177905
+      },
+      "measured_level_shift": 0.3312798695492303,
+      "test_std": {
+       "assimilated_correction": 0.044925143682416874,
+       "calendar": 0.18099420625595744,
+       "thermal_memory": 0.38481406115879524,
+       "weather_direct": 1.475645203107066
+      },
+      "weather_share": 0.934443350137963
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.025563717267793575,
+       "calendar": 0.05535735540381685,
+       "thermal_memory": 0.13860552484967775,
+       "weather_direct": 0.7804734024787119
+      },
+      "level_shift_supplied_by_memory": 0.10537035121262761,
+      "mean_abs": {
+       "assimilated_correction": 0.10503136944192155,
+       "calendar": 18.06338579902983,
+       "thermal_memory": 6.562459318208994,
+       "weather_direct": 16.183860907177905
+      },
+      "measured_level_shift": 0.3312798695492303,
+      "test_std": {
+       "assimilated_correction": 0.13303279112824148,
+       "calendar": 0.18099420625595744,
+       "thermal_memory": 0.38481406115879524,
+       "weather_direct": 1.475645203107066
+      },
+      "weather_share": 0.9190789273283897
+     }
+    },
+    "always-93102": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.0002248825960277661,
+       "calendar": 0.09473348039033083,
+       "thermal_memory": 0.16268353698839644,
+       "weather_direct": 0.742358100025245
+      },
+      "level_shift_supplied_by_memory": -0.18790864944946772,
+      "mean_abs": {
+       "assimilated_correction": 0.008127698075467553,
+       "calendar": 8.964005959793925,
+       "thermal_memory": 5.1458510387298935,
+       "weather_direct": 6.171190311171226
+      },
+      "measured_level_shift": -0.32976116145102585,
+      "test_std": {
+       "assimilated_correction": 0.01145819497193386,
+       "calendar": 0.15736575927120108,
+       "thermal_memory": 0.24660611825523576,
+       "weather_direct": 0.7057106369509959
+      },
+      "weather_share": 0.9050416370136415
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.009756468668584314,
+       "calendar": 0.09461562324714799,
+       "thermal_memory": 0.16113711803795097,
+       "weather_direct": 0.7344907900463167
+      },
+      "level_shift_supplied_by_memory": -0.18790864944946772,
+      "mean_abs": {
+       "assimilated_correction": 0.04800817866233743,
+       "calendar": 8.964005959793925,
+       "thermal_memory": 5.1458510387298935,
+       "weather_direct": 6.171190311171226
+      },
+      "measured_level_shift": -0.32976116145102585,
+      "test_std": {
+       "assimilated_correction": 0.0655586350332377,
+       "calendar": 0.15736575927120108,
+       "thermal_memory": 0.24660611825523576,
+       "weather_direct": 0.7057106369509959
+      },
+      "weather_share": 0.8956279080842676
+     }
+    },
+    "always-93103": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.0003361381027025805,
+       "calendar": 0.07358551926876566,
+       "thermal_memory": 0.12175874641094812,
+       "weather_direct": 0.8043195962175836
+      },
+      "level_shift_supplied_by_memory": -0.11694821256334098,
+      "mean_abs": {
+       "assimilated_correction": 0.009108066755456468,
+       "calendar": 15.418149804909376,
+       "thermal_memory": 4.4027991040687295,
+       "weather_direct": 15.16528190441155
+      },
+      "measured_level_shift": -0.5143993056462994,
+      "test_std": {
+       "assimilated_correction": 0.017035160058850154,
+       "calendar": 0.2227247579436809,
+       "thermal_memory": 0.3096102112028432,
+       "weather_direct": 1.4613297258536
+      },
+      "weather_share": 0.9260783426285317
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": -0.003196120236987986,
+       "calendar": 0.07414688790536453,
+       "thermal_memory": 0.12167320527129483,
+       "weather_direct": 0.8073760270603286
+      },
+      "level_shift_supplied_by_memory": -0.11694821256334098,
+      "mean_abs": {
+       "assimilated_correction": 0.06674724714547559,
+       "calendar": 15.418149804909376,
+       "thermal_memory": 4.4027991040687295,
+       "weather_direct": 15.16528190441155
+      },
+      "measured_level_shift": -0.5143993056462994,
+      "test_std": {
+       "assimilated_correction": 0.09790876893048815,
+       "calendar": 0.2227247579436809,
+       "thermal_memory": 0.3096102112028432,
+       "weather_direct": 1.4613297258536
+      },
+      "weather_share": 0.9290492323316235
+     }
+    },
+    "always-93104": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.0028762950736281843,
+       "calendar": 0.09789252430845433,
+       "thermal_memory": 0.14666579341341776,
+       "weather_direct": 0.7525653872044998
+      },
+      "level_shift_supplied_by_memory": -0.08336909167365736,
+      "mean_abs": {
+       "assimilated_correction": 0.011179783382744652,
+       "calendar": 10.822687955454011,
+       "thermal_memory": 5.57358355305427,
+       "weather_direct": 8.150723727660239
+      },
+      "measured_level_shift": -0.21396160476729253,
+      "test_std": {
+       "assimilated_correction": 0.016454582740674035,
+       "calendar": 0.17190024044908048,
+       "thermal_memory": 0.2620995971090542,
+       "weather_direct": 0.7992629101233117
+      },
+      "weather_share": 0.8992311806179176
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.01250307984731029,
+       "calendar": 0.09680202698489254,
+       "thermal_memory": 0.14526565468984928,
+       "weather_direct": 0.745429238477948
+      },
+      "level_shift_supplied_by_memory": -0.08336909167365736,
+      "mean_abs": {
+       "assimilated_correction": 0.057991589202391496,
+       "calendar": 10.822687955454011,
+       "thermal_memory": 5.57358355305427,
+       "weather_direct": 8.150723727660239
+      },
+      "measured_level_shift": -0.21396160476729253,
+      "test_std": {
+       "assimilated_correction": 0.07633433989769281,
+       "calendar": 0.17190024044908048,
+       "thermal_memory": 0.2620995971090542,
+       "weather_direct": 0.7992629101233117
+      },
+      "weather_share": 0.8906948931677973
+     }
+    },
+    "always-93105": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.001065326135585987,
+       "calendar": 0.062469107476107476,
+       "thermal_memory": 0.248428175728747,
+       "weather_direct": 0.6880373906595596
+      },
+      "level_shift_supplied_by_memory": -0.07250877252646859,
+      "mean_abs": {
+       "assimilated_correction": 0.011981668093285013,
+       "calendar": 10.601465864704968,
+       "thermal_memory": 6.030171537956676,
+       "weather_direct": 7.464071858185589
+      },
+      "measured_level_shift": -0.07411832555994335,
+      "test_std": {
+       "assimilated_correction": 0.016131055305855905,
+       "calendar": 0.16126027342362678,
+       "thermal_memory": 0.4027710257890191,
+       "weather_direct": 0.8766284632705589
+      },
+      "weather_share": 0.9364655663883066
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.012226610728482594,
+       "calendar": 0.061593836195324235,
+       "thermal_memory": 0.24568443940540668,
+       "weather_direct": 0.6804951136707865
+      },
+      "level_shift_supplied_by_memory": -0.07250877252646859,
+      "mean_abs": {
+       "assimilated_correction": 0.04868628060687859,
+       "calendar": 10.601465864704968,
+       "thermal_memory": 6.030171537956676,
+       "weather_direct": 7.464071858185589
+      },
+      "measured_level_shift": -0.07411832555994335,
+      "test_std": {
+       "assimilated_correction": 0.0647473473350814,
+       "calendar": 0.16126027342362678,
+       "thermal_memory": 0.4027710257890191,
+       "weather_direct": 0.8766284632705589
+      },
+      "weather_share": 0.9261795530761932
+     }
+    },
+    "always-93106": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.002984335690584283,
+       "calendar": 0.06577572758099764,
+       "thermal_memory": 0.12137495656671896,
+       "weather_direct": 0.8158336515428675
+      },
+      "level_shift_supplied_by_memory": -0.25825884116282705,
+      "mean_abs": {
+       "assimilated_correction": 0.01679159238445641,
+       "calendar": 13.645642794520668,
+       "thermal_memory": 5.278507783721906,
+       "weather_direct": 11.052368137200245
+      },
+      "measured_level_shift": -0.7929718101098593,
+      "test_std": {
+       "assimilated_correction": 0.025129287240302646,
+       "calendar": 0.1796494112953293,
+       "thermal_memory": 0.2816914707403833,
+       "weather_direct": 1.139018242099762
+      },
+      "weather_share": 0.9372086081095864
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": -0.013340187260096423,
+       "calendar": 0.06768375294595362,
+       "thermal_memory": 0.12179009379732643,
+       "weather_direct": 0.8238663405168165
+      },
+      "level_shift_supplied_by_memory": -0.25825884116282705,
+      "mean_abs": {
+       "assimilated_correction": 0.06060833459928992,
+       "calendar": 13.645642794520668,
+       "thermal_memory": 5.278507783721906,
+       "weather_direct": 11.052368137200245
+      },
+      "measured_level_shift": -0.7929718101098593,
+      "test_std": {
+       "assimilated_correction": 0.09452326237632785,
+       "calendar": 0.1796494112953293,
+       "thermal_memory": 0.2816914707403833,
+       "weather_direct": 1.139018242099762
+      },
+      "weather_share": 0.9456564343141429
+     }
+    },
+    "always-93107": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.002344757001143806,
+       "calendar": 0.1065391048598585,
+       "thermal_memory": 0.049260224716101204,
+       "weather_direct": 0.8418559134228965
+      },
+      "level_shift_supplied_by_memory": 0.13868765177597453,
+      "mean_abs": {
+       "assimilated_correction": 0.009454214750260512,
+       "calendar": 12.545582476027043,
+       "thermal_memory": 5.933765501620972,
+       "weather_direct": 10.290397896771289
+      },
+      "measured_level_shift": 0.3516332317833428,
+      "test_std": {
+       "assimilated_correction": 0.013670763057434442,
+       "calendar": 0.17463964063402534,
+       "thermal_memory": 0.1539220907091332,
+       "weather_direct": 0.9034231927249784
+      },
+      "weather_share": 0.8911161381389977
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.007796005735990175,
+       "calendar": 0.1060818548205116,
+       "thermal_memory": 0.04861761053307615,
+       "weather_direct": 0.8375045289104219
+      },
+      "level_shift_supplied_by_memory": 0.13868765177597453,
+      "mean_abs": {
+       "assimilated_correction": 0.04774739730683427,
+       "calendar": 12.545582476027043,
+       "thermal_memory": 5.933765501620972,
+       "weather_direct": 10.290397896771289
+      },
+      "measured_level_shift": 0.3516332317833428,
+      "test_std": {
+       "assimilated_correction": 0.06313403857996819,
+       "calendar": 0.17463964063402534,
+       "thermal_memory": 0.1539220907091332,
+       "weather_direct": 0.9034231927249784
+      },
+      "weather_share": 0.886122139443498
+     }
+    },
+    "always-93108": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.0008657607645589712,
+       "calendar": 0.03466837539864442,
+       "thermal_memory": 0.0345091349491908,
+       "weather_direct": 0.9299567288876057
+      },
+      "level_shift_supplied_by_memory": 0.09274484900378255,
+      "mean_abs": {
+       "assimilated_correction": 0.009011764970175674,
+       "calendar": 25.06821503800621,
+       "thermal_memory": 5.206947922690791,
+       "weather_direct": 26.944218350587253
+      },
+      "measured_level_shift": 0.5637441057216339,
+      "test_std": {
+       "assimilated_correction": 0.012326672118311828,
+       "calendar": 0.15686614487854889,
+       "thermal_memory": 0.20771082377131805,
+       "weather_direct": 2.557905299376285
+      },
+      "weather_share": 0.9644658638367966
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.0023330838135367507,
+       "calendar": 0.03455257246402797,
+       "thermal_memory": 0.03458638681626068,
+       "weather_direct": 0.9285279569061746
+      },
+      "level_shift_supplied_by_memory": 0.09274484900378255,
+      "mean_abs": {
+       "assimilated_correction": 0.031847789238358765,
+       "calendar": 25.06821503800621,
+       "thermal_memory": 5.206947922690791,
+       "weather_direct": 26.944218350587253
+      },
+      "measured_level_shift": 0.5637441057216339,
+      "test_std": {
+       "assimilated_correction": 0.04009465588037802,
+       "calendar": 0.15686614487854889,
+       "thermal_memory": 0.20771082377131805,
+       "weather_direct": 2.557905299376285
+      },
+      "weather_share": 0.9631143437224353
+     }
+    },
+    "always-93109": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.00035096256788382814,
+       "calendar": 0.07729655211322173,
+       "thermal_memory": 0.09253065496904554,
+       "weather_direct": 0.8305237554856165
+      },
+      "level_shift_supplied_by_memory": 0.36493787426733704,
+      "mean_abs": {
+       "assimilated_correction": 0.0119266272465351,
+       "calendar": 13.828261146014768,
+       "thermal_memory": 7.432620571966717,
+       "weather_direct": 10.934757905560911
+      },
+      "measured_level_shift": 0.8888713078749282,
+      "test_std": {
+       "assimilated_correction": 0.01600367065539031,
+       "calendar": 0.1675064612867,
+       "thermal_memory": 0.24527149201426082,
+       "weather_direct": 1.0389645109222738
+      },
+      "weather_share": 0.9230544104546621
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.004063551445094992,
+       "calendar": 0.07701622388267021,
+       "thermal_memory": 0.09206744477022798,
+       "weather_direct": 0.8268527799020069
+      },
+      "level_shift_supplied_by_memory": 0.36493787426733704,
+      "mean_abs": {
+       "assimilated_correction": 0.047470052574907315,
+       "calendar": 13.828261146014768,
+       "thermal_memory": 7.432620571966717,
+       "weather_direct": 10.934757905560911
+      },
+      "measured_level_shift": 0.8888713078749282,
+      "test_std": {
+       "assimilated_correction": 0.061835031144204154,
+       "calendar": 0.1675064612867,
+       "thermal_memory": 0.24527149201426082,
+       "weather_direct": 1.0389645109222738
+      },
+      "weather_share": 0.9189202246722349
+     }
+    },
+    "always-93110": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.0016350797505573147,
+       "calendar": 0.03904808249143616,
+       "thermal_memory": 0.015031993646803174,
+       "weather_direct": 0.9442848441112034
+      },
+      "level_shift_supplied_by_memory": -0.10872999367251701,
+      "mean_abs": {
+       "assimilated_correction": 0.024016936541391143,
+       "calendar": 29.56649863011958,
+       "thermal_memory": 6.87829911082567,
+       "weather_direct": 30.128378361265554
+      },
+      "measured_level_shift": -1.0451235821628728,
+      "test_std": {
+       "assimilated_correction": 0.03133867254362288,
+       "calendar": 0.17715416818537266,
+       "thermal_memory": 0.15363141926332508,
+       "weather_direct": 2.7802769362437583
+      },
+      "weather_share": 0.9593168377580066
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.006387880630303446,
+       "calendar": 0.0387894257858675,
+       "thermal_memory": 0.014982525337652822,
+       "weather_direct": 0.9398401682461762
+      },
+      "level_shift_supplied_by_memory": -0.10872999367251701,
+      "mean_abs": {
+       "assimilated_correction": 0.06569536052229973,
+       "calendar": 29.56649863011958,
+       "thermal_memory": 6.87829911082567,
+       "weather_direct": 30.128378361265554
+      },
+      "measured_level_shift": -1.0451235821628728,
+      "test_std": {
+       "assimilated_correction": 0.078772453851392,
+       "calendar": 0.17715416818537266,
+       "thermal_memory": 0.15363141926332508,
+       "weather_direct": 2.7802769362437583
+      },
+      "weather_share": 0.9548226935838291
+     }
+    },
+    "always-93111": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.0009509968760272981,
+       "calendar": 0.07049315277964303,
+       "thermal_memory": 0.1387556457764244,
+       "weather_direct": 0.7917021983199599
+      },
+      "level_shift_supplied_by_memory": -0.40071923074843774,
+      "mean_abs": {
+       "assimilated_correction": 0.014257746181380407,
+       "calendar": 14.650103024413252,
+       "thermal_memory": 5.7087484476893895,
+       "weather_direct": 11.76371355153021
+      },
+      "measured_level_shift": -1.176350226446683,
+      "test_std": {
+       "assimilated_correction": 0.020382503012739396,
+       "calendar": 0.1752440174581564,
+       "thermal_memory": 0.3215596261463664,
+       "weather_direct": 1.1829641711431447
+      },
+      "weather_share": 0.9304578440963843
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": -0.004013308482306161,
+       "calendar": 0.0715545940239664,
+       "thermal_memory": 0.13798862622487038,
+       "weather_direct": 0.7944700882334693
+      },
+      "level_shift_supplied_by_memory": -0.40071923074843774,
+      "mean_abs": {
+       "assimilated_correction": 0.06408835771301441,
+       "calendar": 14.650103024413252,
+       "thermal_memory": 5.7087484476893895,
+       "weather_direct": 11.76371355153021
+      },
+      "measured_level_shift": -1.176350226446683,
+      "test_std": {
+       "assimilated_correction": 0.09571026605229166,
+       "calendar": 0.1752440174581564,
+       "thermal_memory": 0.3215596261463664,
+       "weather_direct": 1.1829641711431447
+      },
+      "weather_share": 0.9324587144583397
+     }
+    },
+    "scheduled-93100": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.0028386817499529223,
+       "calendar": 0.9605951018846505,
+       "thermal_memory": -0.0026005908759022464,
+       "weather_direct": 0.04484417074120466
+      },
+      "level_shift_supplied_by_memory": -0.031173496128552358,
+      "mean_abs": {
+       "assimilated_correction": 0.12664192061616078,
+       "calendar": 4.562485750229155,
+       "thermal_memory": 4.478746935613949,
+       "weather_direct": 1.7682207321155883
+      },
+      "measured_level_shift": -0.09601731683816905,
+      "test_std": {
+       "assimilated_correction": 0.18092707689410972,
+       "calendar": 1.8943599038030423,
+       "thermal_memory": 0.2812932226544084,
+       "weather_direct": 0.17963651595902502
+      },
+      "weather_share": 0.042243579865302416
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.033560609912560775,
+       "calendar": 0.9206181784410794,
+       "thermal_memory": 0.0016437313367491,
+       "weather_direct": 0.04417748030961061
+      },
+      "level_shift_supplied_by_memory": -0.031173496128552358,
+      "mean_abs": {
+       "assimilated_correction": 0.33995490239002935,
+       "calendar": 4.562485750229155,
+       "thermal_memory": 4.478746935613949,
+       "weather_direct": 1.7682207321155883
+      },
+      "measured_level_shift": -0.09601731683816905,
+      "test_std": {
+       "assimilated_correction": 0.45926662171717736,
+       "calendar": 1.8943599038030423,
+       "thermal_memory": 0.2812932226544084,
+       "weather_direct": 0.17963651595902502
+      },
+      "weather_share": 0.045821211646359716
+     }
+    },
+    "scheduled-93101": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.02059907144541865,
+       "calendar": 0.8604439204434159,
+       "thermal_memory": 0.001288809090768654,
+       "weather_direct": 0.11766819902039652
+      },
+      "level_shift_supplied_by_memory": 0.04481737447405143,
+      "mean_abs": {
+       "assimilated_correction": 0.20072673403460778,
+       "calendar": 6.879958123801453,
+       "thermal_memory": 2.4897981769262127,
+       "weather_direct": 6.8172021025065845
+      },
+      "measured_level_shift": 0.025492021981500024,
+      "test_std": {
+       "assimilated_correction": 0.26905486928458405,
+       "calendar": 2.417359618573878,
+       "thermal_memory": 0.11890380672590654,
+       "weather_direct": 0.6215928101997905
+      },
+      "weather_share": 0.11895700811116518
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.08127713928286565,
+       "calendar": 0.8124756729036675,
+       "thermal_memory": 0.0007222607345959226,
+       "weather_direct": 0.10552492707887078
+      },
+      "level_shift_supplied_by_memory": 0.04481737447405143,
+      "mean_abs": {
+       "assimilated_correction": 0.47733280557112323,
+       "calendar": 6.879958123801453,
+       "thermal_memory": 2.4897981769262127,
+       "weather_direct": 6.8172021025065845
+      },
+      "measured_level_shift": 0.025492021981500024,
+      "test_std": {
+       "assimilated_correction": 0.6064955247474717,
+       "calendar": 2.417359618573878,
+       "thermal_memory": 0.11890380672590654,
+       "weather_direct": 0.6215928101997905
+      },
+      "weather_share": 0.1062471878134667
+     }
+    },
+    "scheduled-93102": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.014514815057197546,
+       "calendar": 0.9393589039523813,
+       "thermal_memory": 0.009148100753887037,
+       "weather_direct": 0.06600781035092912
+      },
+      "level_shift_supplied_by_memory": -0.1271488563271439,
+      "mean_abs": {
+       "assimilated_correction": 0.12991936885699024,
+       "calendar": 3.8908474230943844,
+       "thermal_memory": 3.2471429726689105,
+       "weather_direct": 2.0462161694094947
+      },
+      "measured_level_shift": -0.17038616424527886,
+      "test_std": {
+       "assimilated_correction": 0.16719826698810467,
+       "calendar": 1.6269606691823144,
+       "thermal_memory": 0.13100674856926375,
+       "weather_direct": 0.23399643236400836
+      },
+      "weather_share": 0.07515591110481616
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": -0.040185930659833315,
+       "calendar": 0.957194819801769,
+       "thermal_memory": 0.011726593229986745,
+       "weather_direct": 0.07126451762807759
+      },
+      "level_shift_supplied_by_memory": -0.1271488563271439,
+      "mean_abs": {
+       "assimilated_correction": 0.2923785550710558,
+       "calendar": 3.8908474230943844,
+       "thermal_memory": 3.2471429726689105,
+       "weather_direct": 2.0462161694094947
+      },
+      "measured_level_shift": -0.17038616424527886,
+      "test_std": {
+       "assimilated_correction": 0.36124766275473713,
+       "calendar": 1.6269606691823144,
+       "thermal_memory": 0.13100674856926375,
+       "weather_direct": 0.23399643236400836
+      },
+      "weather_share": 0.08299111085806433
+     }
+    },
+    "scheduled-93103": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.02707199407519207,
+       "calendar": 0.9613083806323569,
+       "thermal_memory": 0.008952926961828226,
+       "weather_direct": 0.05681068648100699
+      },
+      "level_shift_supplied_by_memory": -0.1070538821706819,
+      "mean_abs": {
+       "assimilated_correction": 0.15917450428303562,
+       "calendar": 5.201095507230364,
+       "thermal_memory": 4.0274787617681005,
+       "weather_direct": 3.279891215023552
+      },
+      "measured_level_shift": -0.27725115854814986,
+      "test_std": {
+       "assimilated_correction": 0.2310352954315418,
+       "calendar": 2.584775238818598,
+       "thermal_memory": 0.3129492540812203,
+       "weather_direct": 0.31605100124684943
+      },
+      "weather_share": 0.06576361344283521
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": -0.04902697634616074,
+       "calendar": 0.978466662054519,
+       "thermal_memory": 0.01140777825540254,
+       "weather_direct": 0.059152536036239316
+      },
+      "level_shift_supplied_by_memory": -0.1070538821706819,
+      "mean_abs": {
+       "assimilated_correction": 0.40644488529102946,
+       "calendar": 5.201095507230364,
+       "thermal_memory": 4.0274787617681005,
+       "weather_direct": 3.279891215023552
+      },
+      "measured_level_shift": -0.27725115854814986,
+      "test_std": {
+       "assimilated_correction": 0.5502783097868795,
+       "calendar": 2.584775238818598,
+       "thermal_memory": 0.3129492540812203,
+       "weather_direct": 0.31605100124684943
+      },
+      "weather_share": 0.07056031429164186
+     }
+    },
+    "scheduled-93104": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.009445304128227706,
+       "calendar": 0.9319517849155314,
+       "thermal_memory": 0.004413784142319724,
+       "weather_direct": 0.07307973507037654
+      },
+      "level_shift_supplied_by_memory": -0.048117963866565194,
+      "mean_abs": {
+       "assimilated_correction": 0.11431996411197802,
+       "calendar": 4.196610583905004,
+       "thermal_memory": 3.1129823287002547,
+       "weather_direct": 2.644111173490974
+      },
+      "measured_level_shift": -0.09161295218062127,
+      "test_std": {
+       "assimilated_correction": 0.14927848058265655,
+       "calendar": 1.720854748196855,
+       "thermal_memory": 0.14086904740820502,
+       "weather_direct": 0.25928249586501684
+      },
+      "weather_share": 0.07749351921269627
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.001252612434656937,
+       "calendar": 0.9186516650782679,
+       "thermal_memory": 0.005281519446044416,
+       "weather_direct": 0.07481420304103069
+      },
+      "level_shift_supplied_by_memory": -0.048117963866565194,
+      "mean_abs": {
+       "assimilated_correction": 0.2800242963044453,
+       "calendar": 4.196610583905004,
+       "thermal_memory": 3.1129823287002547,
+       "weather_direct": 2.644111173490974
+      },
+      "measured_level_shift": -0.09161295218062127,
+      "test_std": {
+       "assimilated_correction": 0.35588716484111277,
+       "calendar": 1.720854748196855,
+       "thermal_memory": 0.14086904740820502,
+       "weather_direct": 0.25928249586501684
+      },
+      "weather_share": 0.08009572248707511
+     }
+    },
+    "scheduled-93105": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.0025391285365608564,
+       "calendar": 0.8971608907478504,
+       "thermal_memory": 0.025467265621471738,
+       "weather_direct": 0.07991097216723853
+      },
+      "level_shift_supplied_by_memory": -0.048245135928085325,
+      "mean_abs": {
+       "assimilated_correction": 0.1745563236444554,
+       "calendar": 4.530711816065047,
+       "thermal_memory": 3.6470458587917225,
+       "weather_direct": 2.559667475926644
+      },
+      "measured_level_shift": -0.06162146587846706,
+      "test_std": {
+       "assimilated_correction": 0.2260704527841852,
+       "calendar": 1.8004634872241077,
+       "thermal_memory": 0.23741402493525213,
+       "weather_direct": 0.3006237625438214
+      },
+      "weather_share": 0.10537823778871026
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.04173606051489346,
+       "calendar": 0.8530453545799817,
+       "thermal_memory": 0.026668787713269155,
+       "weather_direct": 0.0785497971918558
+      },
+      "level_shift_supplied_by_memory": -0.048245135928085325,
+      "mean_abs": {
+       "assimilated_correction": 0.39466302411242205,
+       "calendar": 4.530711816065047,
+       "thermal_memory": 3.6470458587917225,
+       "weather_direct": 2.559667475926644
+      },
+      "measured_level_shift": -0.06162146587846706,
+      "test_std": {
+       "assimilated_correction": 0.4925626893363802,
+       "calendar": 1.8004634872241077,
+       "thermal_memory": 0.23741402493525213,
+       "weather_direct": 0.3006237625438214
+      },
+      "weather_share": 0.10521858490512495
+     }
+    },
+    "scheduled-93106": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.03435365360318997,
+       "calendar": 0.943143477355442,
+       "thermal_memory": 0.002755583356221296,
+       "weather_direct": 0.08845459289152661
+      },
+      "level_shift_supplied_by_memory": -0.15711424221760417,
+      "mean_abs": {
+       "assimilated_correction": 0.19420060636594685,
+       "calendar": 5.603704260676679,
+       "thermal_memory": 3.2989801056575185,
+       "weather_direct": 3.884242593469656
+      },
+      "measured_level_shift": -0.38499669916644286,
+      "test_std": {
+       "assimilated_correction": 0.260018720815395,
+       "calendar": 2.062245965438589,
+       "thermal_memory": 0.15231510278918217,
+       "weather_direct": 0.4002963994487032
+      },
+      "weather_share": 0.09121017624774791
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": -0.09631926687380271,
+       "calendar": 0.988739582707092,
+       "thermal_memory": 0.006063421971863475,
+       "weather_direct": 0.10151626219484727
+      },
+      "level_shift_supplied_by_memory": -0.15711424221760417,
+      "mean_abs": {
+       "assimilated_correction": 0.47850160112173395,
+       "calendar": 5.603704260676679,
+       "thermal_memory": 3.2989801056575185,
+       "weather_direct": 3.884242593469656
+      },
+      "measured_level_shift": -0.38499669916644286,
+      "test_std": {
+       "assimilated_correction": 0.6118634147051676,
+       "calendar": 2.062245965438589,
+       "thermal_memory": 0.15231510278918217,
+       "weather_direct": 0.4002963994487032
+      },
+      "weather_share": 0.10757968416671075
+     }
+    },
+    "scheduled-93107": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.03710295491714889,
+       "calendar": 0.874434173244051,
+       "thermal_memory": -0.002932216346413714,
+       "weather_direct": 0.0913950881852137
+      },
+      "level_shift_supplied_by_memory": 0.07745296476582908,
+      "mean_abs": {
+       "assimilated_correction": 0.14258487275285203,
+       "calendar": 5.896167511242998,
+       "thermal_memory": 3.265769452232829,
+       "weather_direct": 4.7253761336828335
+      },
+      "measured_level_shift": 0.08649336014224174,
+      "test_std": {
+       "assimilated_correction": 0.17466960830889455,
+       "calendar": 1.9813648319761725,
+       "thermal_memory": 0.0667519079855507,
+       "weather_direct": 0.41485416174797335
+      },
+      "weather_share": 0.08846287183879999
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.08736473254090706,
+       "calendar": 0.8323128228326284,
+       "thermal_memory": -0.002871434909687968,
+       "weather_direct": 0.08319387953615269
+      },
+      "level_shift_supplied_by_memory": 0.07745296476582908,
+      "mean_abs": {
+       "assimilated_correction": 0.2778329459128084,
+       "calendar": 5.896167511242998,
+       "thermal_memory": 3.265769452232829,
+       "weather_direct": 4.7253761336828335
+      },
+      "measured_level_shift": 0.08649336014224174,
+      "test_std": {
+       "assimilated_correction": 0.34292410541795915,
+       "calendar": 1.9813648319761725,
+       "thermal_memory": 0.0667519079855507,
+       "weather_direct": 0.41485416174797335
+      },
+      "weather_share": 0.08032244462646472
+     }
+    },
+    "scheduled-93108": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.02010209338386212,
+       "calendar": 0.8532809088535742,
+       "thermal_memory": 0.0014466241240362581,
+       "weather_direct": 0.12517037363852776
+      },
+      "level_shift_supplied_by_memory": 0.11517987531374718,
+      "mean_abs": {
+       "assimilated_correction": 0.2427252733783779,
+       "calendar": 11.52164613912084,
+       "thermal_memory": 5.4975946027827085,
+       "weather_direct": 9.621285090957873
+      },
+      "measured_level_shift": 0.3009229510784621,
+      "test_std": {
+       "assimilated_correction": 0.33856482586603875,
+       "calendar": 3.7817290404924204,
+       "thermal_memory": 0.14676325958208195,
+       "weather_direct": 0.9133809636171836
+      },
+      "weather_share": 0.12661699776256402
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.0900515966817225,
+       "calendar": 0.7917983569624435,
+       "thermal_memory": 0.0017850967012696393,
+       "weather_direct": 0.11636494965456434
+      },
+      "level_shift_supplied_by_memory": 0.11517987531374718,
+      "mean_abs": {
+       "assimilated_correction": 0.6504402637964931,
+       "calendar": 11.52164613912084,
+       "thermal_memory": 5.4975946027827085,
+       "weather_direct": 9.621285090957873
+      },
+      "measured_level_shift": 0.3009229510784621,
+      "test_std": {
+       "assimilated_correction": 0.8529872598903324,
+       "calendar": 3.7817290404924204,
+       "thermal_memory": 0.14676325958208195,
+       "weather_direct": 0.9133809636171836
+      },
+      "weather_share": 0.11815004635583398
+     }
+    },
+    "scheduled-93109": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": 0.07662687087833087,
+       "calendar": 0.8509591310910751,
+       "thermal_memory": 4.901905094306164e-05,
+       "weather_direct": 0.07236497897965091
+      },
+      "level_shift_supplied_by_memory": 0.22458392166968189,
+      "mean_abs": {
+       "assimilated_correction": 0.24340273380742772,
+       "calendar": 5.825893148153586,
+       "thermal_memory": 4.563315968278121,
+       "weather_direct": 3.688875390769342
+      },
+      "measured_level_shift": 0.3523299755432743,
+      "test_std": {
+       "assimilated_correction": 0.30222541476435594,
+       "calendar": 2.1872160339586055,
+       "thermal_memory": 0.14195379143735995,
+       "weather_direct": 0.3504979853531821
+      },
+      "weather_share": 0.07241399803059398
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": 0.17154356992150818,
+       "calendar": 0.7666078993582007,
+       "thermal_memory": 0.00036732910807922754,
+       "weather_direct": 0.06148120161221202
+      },
+      "level_shift_supplied_by_memory": 0.22458392166968189,
+      "mean_abs": {
+       "assimilated_correction": 0.4765033488197543,
+       "calendar": 5.825893148153586,
+       "thermal_memory": 4.563315968278121,
+       "weather_direct": 3.688875390769342
+      },
+      "measured_level_shift": 0.3523299755432743,
+      "test_std": {
+       "assimilated_correction": 0.5849322715327441,
+       "calendar": 2.1872160339586055,
+       "thermal_memory": 0.14195379143735995,
+       "weather_direct": 0.3504979853531821
+      },
+      "weather_share": 0.06184853072029125
+     }
+    },
+    "scheduled-93110": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.01748218892011974,
+       "calendar": 0.9260818890462559,
+       "thermal_memory": -0.0012343551855823161,
+       "weather_direct": 0.09263465505944624
+      },
+      "level_shift_supplied_by_memory": -0.10406053867822784,
+      "mean_abs": {
+       "assimilated_correction": 0.28804520837652803,
+       "calendar": 10.820717226312029,
+       "thermal_memory": 5.348012910177205,
+       "weather_direct": 9.261354851757435
+      },
+      "measured_level_shift": -0.38192946834878594,
+      "test_std": {
+       "assimilated_correction": 0.38060946432348663,
+       "calendar": 4.913693827841688,
+       "thermal_memory": 0.13473549637037177,
+       "weather_direct": 0.8546471032710711
+      },
+      "weather_share": 0.09140029987386392
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": -0.039231721847640205,
+       "calendar": 0.9406038816448662,
+       "thermal_memory": -0.0008341454581340375,
+       "weather_direct": 0.0994619856609082
+      },
+      "level_shift_supplied_by_memory": -0.10406053867822784,
+      "mean_abs": {
+       "assimilated_correction": 0.6878810171337225,
+       "calendar": 10.820717226312029,
+       "thermal_memory": 5.348012910177205,
+       "weather_direct": 9.261354851757435
+      },
+      "measured_level_shift": -0.38192946834878594,
+      "test_std": {
+       "assimilated_correction": 0.9188981180322991,
+       "calendar": 4.913693827841688,
+       "thermal_memory": 0.13473549637037177,
+       "weather_direct": 0.8546471032710711
+      },
+      "weather_share": 0.09862784020277417
+     }
+    },
+    "scheduled-93111": {
+     "day_ahead": {
+      "covariance_share": {
+       "assimilated_correction": -0.06438302190120723,
+       "calendar": 0.9538641736296626,
+       "thermal_memory": 0.014389769243021122,
+       "weather_direct": 0.09612907902852356
+      },
+      "level_shift_supplied_by_memory": -0.2857254102318212,
+      "mean_abs": {
+       "assimilated_correction": 0.2963766181443077,
+       "calendar": 6.516180923714387,
+       "thermal_memory": 4.012061324119491,
+       "weather_direct": 4.090312927352547
+      },
+      "measured_level_shift": -0.470129141784154,
+      "test_std": {
+       "assimilated_correction": 0.3715811168582553,
+       "calendar": 2.35368857544498,
+       "thermal_memory": 0.2151809997065372,
+       "weather_direct": 0.4113236539317369
+      },
+      "weather_share": 0.11051884827154469
+     },
+     "one_step": {
+      "covariance_share": {
+       "assimilated_correction": -0.1542893253460098,
+       "calendar": 1.024619085456724,
+       "thermal_memory": 0.018517989022091595,
+       "weather_direct": 0.11115225086719409
+      },
+      "level_shift_supplied_by_memory": -0.2857254102318212,
+      "mean_abs": {
+       "assimilated_correction": 0.6235917294313609,
+       "calendar": 6.516180923714387,
+       "thermal_memory": 4.012061324119491,
+       "weather_direct": 4.090312927352547
+      },
+      "measured_level_shift": -0.470129141784154,
+      "test_std": {
+       "assimilated_correction": 0.7490597956514784,
+       "calendar": 2.35368857544498,
+       "thermal_memory": 0.2151809997065372,
+       "weather_direct": 0.4113236539317369
+      },
+      "weather_share": 0.1296702398892857
+     }
+    }
+   },
+   "expected_direction": {
+    "day_ahead": {
+     "always_weather_share": 0.9279182771746076,
+     "observed": true,
+     "scheduled_weather_share": 0.08880125512921999,
+     "tested": false
+    },
+    "one_step": {
+     "always_weather_share": 0.9237989825315144,
+     "observed": true,
+     "scheduled_weather_share": 0.09059440983025778,
+     "tested": false
+    }
+   }
+  }
+ },
+ "scale": {
+  "bootstrap_repetitions": 2000,
+  "repetitions": 5,
+  "seeds": [
+   42,
+   1337,
+   2026,
+   9999
+  ]
+ },
+ "seconds": 0.00029088799783494323,
+ "table": [
+  {
+   "assimilated_correction_share": 0.00550950056205762,
+   "calendar_share": 0.07069151690642801,
+   "group_or_kind": "always",
+   "level": "T",
+   "level_shift_supplied_by_memory": -0.04816257773863667,
+   "measured_level_shift": -0.17818940869631295,
+   "mode": "one_step",
+   "thermal_memory_share": 0.12976700826793494,
+   "weather_direct_share": 0.7940319742635794
+  },
+  {
+   "assimilated_correction_share": 0.001298592047172382,
+   "calendar_share": 0.07078313077822011,
+   "group_or_kind": "always",
+   "level": "T",
+   "level_shift_supplied_by_memory": -0.04816257773863667,
+   "measured_level_shift": -0.17818940869631295,
+   "mode": "day_ahead",
+   "thermal_memory_share": 0.130684255530731,
+   "weather_direct_share": 0.7972340216438766
+  },
+  {
+   "assimilated_correction_share": 0.010644425017972312,
+   "calendar_share": 0.89876116515177,
+   "group_or_kind": "scheduled",
+   "level": "T",
+   "level_shift_supplied_by_memory": -0.03721711577711436,
+   "measured_level_shift": -0.09739217152038256,
+   "mode": "one_step",
+   "thermal_memory_share": 0.006706577262627484,
+   "weather_direct_share": 0.08388783256763029
+  },
+  {
+   "assimilated_correction_share": -0.0015164831122406255,
+   "calendar_share": 0.9127152279830205,
+   "group_or_kind": "scheduled",
+   "level": "T",
+   "level_shift_supplied_by_memory": -0.03721711577711436,
+   "measured_level_shift": -0.09739217152038256,
+   "mode": "day_ahead",
+   "thermal_memory_share": 0.005095393328049904,
+   "weather_direct_share": 0.08370586180117008
+  },
+  {
+   "assimilated_correction_share": 0.6291657396021917,
+   "calendar_share": 0.12819180930433746,
+   "group_or_kind": "S",
+   "level": "C",
+   "level_shift_supplied_by_memory": 0.7135631863884662,
+   "measured_level_shift": 1.3260756007721808,
+   "mode": "one_step",
+   "thermal_memory_share": -0.002176103764836795,
+   "weather_direct_share": 0.2448185548583077
+  },
+  {
+   "assimilated_correction_share": 0.4876570895458351,
+   "calendar_share": 0.17287081580786604,
+   "group_or_kind": "S",
+   "level": "C",
+   "level_shift_supplied_by_memory": 0.7135631863884662,
+   "measured_level_shift": 1.3260756007721808,
+   "mode": "day_ahead",
+   "thermal_memory_share": -0.002540946519723706,
+   "weather_direct_share": 0.34201304116602255
+  },
+  {
+   "assimilated_correction_share": 0.3813520810955471,
+   "calendar_share": 0.1444167715991533,
+   "group_or_kind": "L",
+   "level": "C",
+   "level_shift_supplied_by_memory": 7.082921405074046,
+   "measured_level_shift": 7.170755795112974,
+   "mode": "one_step",
+   "thermal_memory_share": 0.002393240108437219,
+   "weather_direct_share": 0.4718379071968623
+  },
+  {
+   "assimilated_correction_share": 0.14799783902039632,
+   "calendar_share": 0.21203806283828946,
+   "group_or_kind": "L",
+   "level": "C",
+   "level_shift_supplied_by_memory": 7.082921405074046,
+   "measured_level_shift": 7.170755795112974,
+   "mode": "day_ahead",
+   "thermal_memory_share": 0.00366471424399439,
+   "weather_direct_share": 0.6362993838973198
+  },
+  {
+   "assimilated_correction_share": 0.21261953661833297,
+   "calendar_share": 0.7423286727670473,
+   "group_or_kind": "A",
+   "level": "C",
+   "level_shift_supplied_by_memory": -1.1637608684517549,
+   "measured_level_shift": -0.038107380026948245,
+   "mode": "one_step",
+   "thermal_memory_share": 0.0010733815957240911,
+   "weather_direct_share": 0.04397840901889541
+  },
+  {
+   "assimilated_correction_share": 0.07770784674121207,
+   "calendar_share": 0.8678457906424907,
+   "group_or_kind": "A",
+   "level": "C",
+   "level_shift_supplied_by_memory": -1.1637608684517549,
+   "measured_level_shift": -0.038107380026948245,
+   "mode": "day_ahead",
+   "thermal_memory_share": 0.0009401121977029161,
+   "weather_direct_share": 0.05350625041859422
+  },
+  {
+   "assimilated_correction_share": 0.20964520217567612,
+   "calendar_share": 0.7325856422528675,
+   "group_or_kind": "C",
+   "level": "C",
+   "level_shift_supplied_by_memory": 4.489151449877696,
+   "measured_level_shift": -0.5613168190298516,
+   "mode": "one_step",
+   "thermal_memory_share": -0.0014719121937995855,
+   "weather_direct_share": 0.05924106776525589
+  },
+  {
+   "assimilated_correction_share": 0.10022908725084846,
+   "calendar_share": 0.8293095955211438,
+   "group_or_kind": "C",
+   "level": "C",
+   "level_shift_supplied_by_memory": 4.489151449877696,
+   "measured_level_shift": -0.5613168190298516,
+   "mode": "day_ahead",
+   "thermal_memory_share": -0.0013366031568911936,
+   "weather_direct_share": 0.07179792038489906
+  }
+ ],
+ "verdict": null,
+ "workers": 12
+}

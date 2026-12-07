@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "protocol": "experiments-experimental-protocol-for-a-physics-informed-5r1c-load-model-v17.md",
+  "datasets_root": "../datasets",
+  "datasets_root_comment": "relative to the folder of this file (the product folder); poc-config.json holds no data path, the toy runner finds the datasets folder as the nearest ancestor that holds the campaign calendar, and this file states the same folder explicitly",
+  "cases": {
+    "annex71": ["N2", "O5"],
+    "nzertf": ["Y1", "Y2"]
+  },
+  "pilot": {
+    "seeds": [42],
+    "repetitions": 1,
+    "bootstrap_repetitions": 10
+  },
+  "declared": {
+    "seeds": [42, 1337, 2026, 9999],
+    "repetitions": 5,
+    "bootstrap_repetitions": 100
+  },
+  "active": "pilot",
+  "scale_comment": "the pilot keeps the REAL default fit settings (no fit_kwargs, no short max_nfev) so it is the timing probe; bootstrap_repetitions is the repetitions of the Diebold-Mariano interval of E1, E2 and E7 and the block-bootstrap refits of the Annex 71 identification; a scale may carry fit_kwargs, dlinear_params, mlp_params and corrector_kwargs for a smoke, none of them is set here",
+  "baselines": ["persistence", "lightgbm", "dlinear", "mlp_data_only_simple"],
+  "e7_baselines": [],
+  "experiments": {
+    "annex71": ["e1", "e2", "e7", "identification"],
+    "nzertf": ["e1", "e2", "e7"]
+  },
+  "scope_comment": "protocol v17 levels P1 and P2 (odd/tasks/public-level.md S29): only E1, E2, E7 and, at Annex 71, the effective-conductance identification; E0, E3, E6 and E8 do not run"
+}

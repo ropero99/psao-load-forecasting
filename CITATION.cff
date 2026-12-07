@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the article and the dataset."
+type: software
+title: "pi5rc: physics-structured autoregressive output correction (PSAO) for hourly forecasting of submetered building loads"
+abstract: >-
+  Code, tests, run configurations and result records of the article
+  "Interpretable Physics-Structured Autoregressive Output Correction for Hourly Forecasting of Submetered Campus Air-Conditioning Loads".
+  The package fits once a linear base with resistance-capacitance thermal memory,
+  freezes it and corrects its output residual by an autoregression on the measured load,
+  with a coherence reading rule and an exact additive explanation of each forecast.
+authors:
+  - family-names: "Ropero Lozano"
+    given-names: "José Luis"
+    orcid: "https://orcid.org/0009-0007-9670-6057"
+    affiliation: "Universidad Nacional de Colombia"
+  - family-names: "Montes-Monsalve"
+    given-names: "Jorge Iván"
+    orcid: "https://orcid.org/0000-0003-0569-0605"
+    affiliation: "Universidad Nacional de Colombia"
+  - family-names: "Álvarez-Meza"
+    given-names: "Andrés Marino"
+    orcid: "https://orcid.org/0000-0003-0308-9576"
+    affiliation: "Universidad Nacional de Colombia"
+license: Apache-2.0
+version: "0.1.0"
+keywords:
+  - building energy forecasting
+  - physics-informed machine learning
+  - grey-box model
+  - submetering
+  - air conditioning
+references:
+  - type: dataset
+    title: "Hourly circuit-level energy and outdoor temperature of a group of university buildings in a warm climate (2024-10-01 to 2025-06-30)"
+    authors:
+      - family-names: "Ropero Lozano"
+        given-names: "José Luis"
+      - family-names: "Montes-Monsalve"
+        given-names: "Jorge Iván"
+      - family-names: "Álvarez-Meza"
+        given-names: "Andrés Marino"
+    publisher:
+      name: "Mendeley Data"
+    year: 2026
+    version: "1"
+    doi: "10.17632/dv5htt9gtb.1"
+    url: "https://doi.org/10.17632/dv5htt9gtb.1"
+    license: CC-BY-4.0

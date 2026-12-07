@@ -1,0 +1,646 @@
+{
+ "E6.a": {
+  "adjusted_p": 0.017991004497751123,
+  "difference": -0.2626723735315615,
+  "difference_of_draw_means": -0.2617051140536637,
+  "interval": [
+   -0.4448587574535881,
+   -0.022440409789695238
+  ],
+  "p_value": 0.017991004497751123
+ },
+ "E6.b": {
+  "adjusted_p": 3.513121358712648e-06,
+  "difference_pp": -37.992863059617775,
+  "holds": true,
+  "interval": [
+   -52.13645575335221,
+   -19.212360309761717
+  ],
+  "margin_factor": 1.0504908521511047,
+  "margin_pp": 2.0,
+  "p_value": 1.756560679356324e-06,
+  "statistic": -5.256759134249785,
+  "test": "Diebold-Mariano non-inferiority on the daily origins"
+ },
+ "arms": {
+  "eta": {
+   "band_error": 0.6181455639533151,
+   "band_error_by_group": {
+    "A": 0.4065243297958088,
+    "C": 0.6042581745836519,
+    "L": 0.7928187437319939,
+    "S": 0.6689810077018056
+   },
+   "nrmse": 42.21709473138603
+  },
+  "eta_zero": {
+   "band_error": 0.8798506780069788,
+   "band_error_by_group": {
+    "A": 0.4065243297958088,
+    "C": 0.7248065490517689,
+    "L": 1.0608527317791243,
+    "S": 1.3272191014012136
+   },
+   "nrmse": 80.2099577910038
+  }
+ },
+ "band_detail": {
+  "eta": {
+   "A": {
+    "bands": {
+     "12": {
+      "error": 0.3040434465451192,
+      "meas_power": 36.650290536488214,
+      "measurable": true,
+      "pred_power": 26.889461231182068
+     },
+     "168": {
+      "error": 0.8633679477438869,
+      "meas_power": 193.05428738696142,
+      "measurable": true,
+      "pred_power": 81.08292317824956
+     },
+     "24": {
+      "error": 0.11839899964732632,
+      "meas_power": 1369.336585292989,
+      "measurable": true,
+      "pred_power": 1216.3737497532527
+     },
+     "8": {
+      "error": 0.3402869251666506,
+      "meas_power": 63.029726126765816,
+      "measurable": true,
+      "pred_power": 88.81416226017463
+     }
+    },
+    "floor": 0.5804566404260243,
+    "summary": 0.4065243297757458,
+    "used_periods": [
+     168,
+     24,
+     12,
+     8
+    ]
+   },
+   "C": {
+    "bands": {
+     "12": {
+      "error": 1.1496790944410642,
+      "meas_power": 194.90474663548522,
+      "measurable": true,
+      "pred_power": 60.677718280195755
+     },
+     "168": {
+      "error": 0.18680720272330664,
+      "meas_power": 796.1855976804471,
+      "measurable": true,
+      "pred_power": 660.255113983581
+     },
+     "24": {
+      "error": 0.3791644042762009,
+      "meas_power": 3414.203934759802,
+      "measurable": true,
+      "pred_power": 2336.306350693381
+     },
+     "8": {
+      "error": 0.7013819968940352,
+      "meas_power": 77.82784599036768,
+      "measurable": true,
+      "pred_power": 158.51401433265343
+     }
+    },
+    "floor": 1.545672363069948,
+    "summary": 0.6042581745836517,
+    "used_periods": [
+     168,
+     24,
+     12,
+     8
+    ]
+   },
+   "L": {
+    "bands": {
+     "12": {
+      "error": 0.7223202373662582,
+      "meas_power": 542.4593249494975,
+      "measurable": true,
+      "pred_power": 1124.8557314999919
+     },
+     "168": {
+      "error": 0.13393492124429557,
+      "meas_power": 1000.1045800432598,
+      "measurable": true,
+      "pred_power": 1144.4961513095727
+     },
+     "24": {
+      "error": 0.06752059675436897,
+      "meas_power": 11316.560438567165,
+      "measurable": true,
+      "pred_power": 10577.20280480203
+     },
+     "8": {
+      "error": 2.232023068691301,
+      "meas_power": 112.39195847724689,
+      "measurable": true,
+      "pred_power": 5.469862005795983
+     }
+    },
+    "floor": 7.3833607685109,
+    "summary": 0.7889497060140559,
+    "used_periods": [
+     168,
+     24,
+     12,
+     8
+    ]
+   },
+   "S": {
+    "bands": {
+     "12": {
+      "error": 0.2718222152432908,
+      "meas_power": 16.8263149815088,
+      "measurable": true,
+      "pred_power": 22.14756207250614
+     },
+     "168": {
+      "error": 0.17735635932376825,
+      "meas_power": 24.472299503104164,
+      "measurable": true,
+      "pred_power": 20.461020313084877
+     },
+     "24": {
+      "error": 0.29589845191067127,
+      "meas_power": 307.3213148949587,
+      "measurable": true,
+      "pred_power": 228.5512436417716
+     },
+     "8": {
+      "error": 1.9308470046092512,
+      "meas_power": 2.0648106596797047,
+      "measurable": true,
+      "pred_power": 0.12020160257646223
+     }
+    },
+    "floor": 0.2096532260358877,
+    "summary": 0.6689810077717454,
+    "used_periods": [
+     168,
+     24,
+     12,
+     8
+    ]
+   }
+  },
+  "eta_zero": {
+   "A": {
+    "bands": {
+     "12": {
+      "error": 0.3040434465451192,
+      "meas_power": 36.650290536488214,
+      "measurable": true,
+      "pred_power": 26.889461231182068
+     },
+     "168": {
+      "error": 0.8633679477438869,
+      "meas_power": 193.05428738696142,
+      "measurable": true,
+      "pred_power": 81.08292317824956
+     },
+     "24": {
+      "error": 0.11839899964732632,
+      "meas_power": 1369.336585292989,
+      "measurable": true,
+      "pred_power": 1216.3737497532527
+     },
+     "8": {
+      "error": 0.3402869251666506,
+      "meas_power": 63.029726126765816,
+      "measurable": true,
+      "pred_power": 88.81416226017463
+     }
+    },
+    "floor": 0.5804566404260243,
+    "summary": 0.4065243297757458,
+    "used_periods": [
+     168,
+     24,
+     12,
+     8
+    ]
+   },
+   "C": {
+    "bands": {
+     "12": {
+      "error": 1.5417494475405449,
+      "meas_power": 194.90474663548522,
+      "measurable": true,
+      "pred_power": 40.49597081521273
+     },
+     "168": {
+      "error": 0.16509056300067246,
+      "meas_power": 796.1855976804471,
+      "measurable": true,
+      "pred_power": 674.7843958068694
+     },
+     "24": {
+      "error": 0.37941502815914846,
+      "meas_power": 3414.203934759802,
+      "measurable": true,
+      "pred_power": 2335.7205025584394
+     },
+     "8": {
+      "error": 0.8129711575067098,
+      "meas_power": 77.82784599036768,
+      "measurable": true,
+      "pred_power": 177.409608693975
+     }
+    },
+    "floor": 1.545672363069948,
+    "summary": 0.724806549051769,
+    "used_periods": [
+     168,
+     24,
+     12,
+     8
+    ]
+   },
+   "L": {
+    "bands": {
+     "12": {
+      "error": 0.46552784464910457,
+      "meas_power": 542.4593249494975,
+      "measurable": true,
+      "pred_power": 868.4361712149455
+     },
+     "168": {
+      "error": 1.3228230311226414,
+      "meas_power": 1000.1045800432598,
+      "measurable": true,
+      "pred_power": 3774.730502729448
+     },
+     "24": {
+      "error": 0.35020459836888046,
+      "meas_power": 11316.560438567165,
+      "measurable": true,
+      "pred_power": 7970.832466325205
+     },
+     "8": {
+      "error": 2.1048554529758725,
+      "meas_power": 112.39195847724689,
+      "measurable": true,
+      "pred_power": 7.21285345263386
+     }
+    },
+    "floor": 7.3833607685109,
+    "summary": 1.0608527317791248,
+    "used_periods": [
+     168,
+     24,
+     12,
+     8
+    ]
+   },
+   "S": {
+    "bands": {
+     "12": {
+      "error": 0.48644242489104556,
+      "meas_power": 16.8263149815088,
+      "measurable": true,
+      "pred_power": 10.26422595831094
+     },
+     "168": {
+      "error": 1.5573097782808232,
+      "meas_power": 24.472299503104164,
+      "measurable": true,
+      "pred_power": 4.990887154659559
+     },
+     "24": {
+      "error": 1.119030618203345,
+      "meas_power": 307.3213148949587,
+      "measurable": true,
+      "pred_power": 100.2288039289392
+     },
+     "8": {
+      "error": 2.1460935852840084,
+      "meas_power": 2.0648106596797047,
+      "measurable": true,
+      "pred_power": 0.05632276985542145
+     }
+    },
+    "floor": 0.2096532260358877,
+    "summary": 1.3272191016648054,
+    "used_periods": [
+     168,
+     24,
+     12,
+     8
+    ]
+   }
+  }
+ },
+ "code_stamp": "f00e5fc621",
+ "dataset": "campus",
+ "draws": [
+  {
+   "effective_seed": 1297353400,
+   "repetition": 0,
+   "seed": 42
+  },
+  {
+   "effective_seed": 1181570229,
+   "repetition": 1,
+   "seed": 42
+  },
+  {
+   "effective_seed": 955475868,
+   "repetition": 2,
+   "seed": 42
+  },
+  {
+   "effective_seed": 394099789,
+   "repetition": 3,
+   "seed": 42
+  },
+  {
+   "effective_seed": 964687612,
+   "repetition": 4,
+   "seed": 42
+  },
+  {
+   "effective_seed": 279615693,
+   "repetition": 0,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 233990024,
+   "repetition": 1,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 1503538309,
+   "repetition": 2,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 208342432,
+   "repetition": 3,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 1480664960,
+   "repetition": 4,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 580060174,
+   "repetition": 0,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 203843976,
+   "repetition": 1,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 2143615829,
+   "repetition": 2,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 1253899777,
+   "repetition": 3,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 454587822,
+   "repetition": 4,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 2132824490,
+   "repetition": 0,
+   "seed": 9999
+  },
+  {
+   "effective_seed": 647613994,
+   "repetition": 1,
+   "seed": 9999
+  },
+  {
+   "effective_seed": 1488876383,
+   "repetition": 2,
+   "seed": 9999
+  },
+  {
+   "effective_seed": 1719803289,
+   "repetition": 3,
+   "seed": 9999
+  },
+  {
+   "effective_seed": 1537096602,
+   "repetition": 4,
+   "seed": 9999
+  }
+ ],
+ "eta_grid": [
+  0.01,
+  0.1,
+  1.0
+ ],
+ "experiment": "e6",
+ "note": "the test block holds two Welch segments; H6a cannot exceed partially supported by design",
+ "scale": {
+  "bootstrap_repetitions": 2000,
+  "repetitions": 5,
+  "seeds": [
+   42,
+   1337,
+   2026,
+   9999
+  ]
+ },
+ "seconds": 2676.292952886004,
+ "selected_eta": {
+  "A": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "C": [
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1
+  ],
+  "L": [
+   1.0,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1
+  ],
+  "S": [
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1
+  ]
+ },
+ "selection_reasons": {
+  "A": [
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05",
+   "eta = 0: best admissible validation band error improves by 0.029 <= noise margin 0.05"
+  ],
+  "C": [
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0",
+   "eta = 0.1: validation band error 0.632 vs 0.765 at eta = 0"
+  ],
+  "L": [
+   "eta = 1.0: validation band error 0.863 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0",
+   "eta = 0.1: validation band error 0.790 vs 1.269 at eta = 0"
+  ],
+  "S": [
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0",
+   "eta = 0.1: validation band error 0.958 vs 1.764 at eta = 0"
+  ]
+ },
+ "verdict": "partially supported",
+ "workers": 12
+}

@@ -1,0 +1,25 @@
+{
+ "bootstrap_repetitions": 2000,
+ "experiments": {
+  "e10": {
+   "draws": 20,
+   "seconds": 576.3546187229949
+  },
+  "e11": {
+   "draws": 1,
+   "seconds": 0.00029088799783494323
+  },
+  "e9": {
+   "draws": 1,
+   "seconds": 7.928157123009441
+  }
+ },
+ "repetitions": 5,
+ "seeds": [
+  42,
+  1337,
+  2026,
+  9999
+ ],
+ "workers": 12
+}

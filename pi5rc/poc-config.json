@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "protocol": "experiments-experimental-protocol-for-a-physics-informed-5r1c-load-model-v17.md",
+  "proposal": "research-concept-physics-informed-machine-learning-for-hourly-energy-demand-f-r17.md",
+  "toy_seed": 20261001,
+  "declared": {
+    "seeds": [
+      42,
+      1337,
+      2026,
+      9999
+    ],
+    "repetitions": 5,
+    "bootstrap_repetitions": 2000
+  },
+  "pilot": {
+    "seeds": [
+      42
+    ],
+    "repetitions": 1,
+    "bootstrap_repetitions": 2000
+  },
+  "active": "pilot",
+  "toy_gate": {
+    "protocol": "experiments-experimental-protocol-for-a-physics-informed-5r1c-load-model-v11.md",
+    "active": "pilot",
+    "pilot": {
+      "seeds": [
+        42
+      ],
+      "repetitions": 1,
+      "bootstrap_repetitions": 200
+    },
+    "declared": {
+      "seeds": [
+        42,
+        1337,
+        2026,
+        9999
+      ],
+      "repetitions": 5,
+      "bootstrap_repetitions": 2000
+    },
+    "worlds_comment": "T0a (clean) serves H1, H2a, H3a; T0b (planted residual and spectral band) serves H4a and H5; controls start from the world they control (T1_no_temperature from T0a, T1_no_spectral and T1_no_residual from T0b); T2 is T0a plus the moderate mismatch (half of the former intensities) and T2_strong the former intensities, a diagnostic without verdict. E4 is not a gate item (about 8 to 10 min per world) and is left out of every list.",
+    "worlds": {
+      "T0a": ["e0", "e1", "e2", "e3", "e8c"],
+      "T0b": ["e6", "e7"],
+      "T1_no_temperature": ["e0", "e1", "e2", "e3"],
+      "T1_no_spectral": ["e6"],
+      "T1_no_residual": ["e7"],
+      "T2": ["e1", "e2", "e7", "e8c", "mismatch_gap"],
+      "T2_strong": ["e8c", "mismatch_gap", "e7"]
+    },
+    "comparison_comment": "Runs that complete the comparison table (S19) on the same seeds and origins as the declared toy run, without changing any entry above: e7c is E7 with the aggregate hybrid, the true-parameter arm and the tau readings (baselines left to E1 and E2); T0a already holds E1 and E2, T0b holds only E6 and E7, so it gets E1 and E2 too. Used with run_toy_world(..., comparison=True); the records are new files and the run stamp is run-scale-comparison.json.",
+    "comparison": {
+      "T0a": ["e7c"],
+      "T0b": ["e1", "e2", "e7c"]
+    },
+    "thresholds": {
+      "e3_margin_pp": 1.0,
+      "e6_margin_pp": 1.0,
+      "e6_min_band_fall": 0.1,
+      "e3_aggregate_a_cap": 0.97
+    },
+    "mlp_params": {}
+  }
+}

@@ -1,0 +1,1908 @@
+{
+ "boxes": [
+  "lightgbm",
+  "dlinear",
+  "mlp_data_only_simple"
+ ],
+ "code_stamp": "e8ae20db9c",
+ "dataset": "campus",
+ "design": {
+  "balance_grid": [
+   10.0,
+   26.0,
+   1.0
+  ],
+  "balance_pairs": 153,
+  "balance_selection": "pooled validation NRMSE per level and mode",
+  "lags": [
+   1,
+   2,
+   3,
+   24,
+   168
+  ],
+  "mean_window": 24,
+  "near_zero": {
+   "block": "train",
+   "fraction": 0.05,
+   "percentile": 95.0
+  },
+  "primary": "assimilated_memory",
+  "strata": {
+   "load_state": [
+    "near_zero",
+    "active"
+   ],
+   "outdoor_tercile": [
+    "lower",
+    "middle",
+    "upper"
+   ],
+   "season": [
+    "heating",
+    "cooling",
+    "shoulder"
+   ],
+   "switching": [
+    "switching",
+    "rest"
+   ]
+  }
+ },
+ "draws": [
+  {
+   "effective_seed": 1297353400,
+   "repetition": 0,
+   "seed": 42
+  },
+  {
+   "effective_seed": 1181570229,
+   "repetition": 1,
+   "seed": 42
+  },
+  {
+   "effective_seed": 955475868,
+   "repetition": 2,
+   "seed": 42
+  },
+  {
+   "effective_seed": 394099789,
+   "repetition": 3,
+   "seed": 42
+  },
+  {
+   "effective_seed": 964687612,
+   "repetition": 4,
+   "seed": 42
+  },
+  {
+   "effective_seed": 279615693,
+   "repetition": 0,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 233990024,
+   "repetition": 1,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 1503538309,
+   "repetition": 2,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 208342432,
+   "repetition": 3,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 1480664960,
+   "repetition": 4,
+   "seed": 1337
+  },
+  {
+   "effective_seed": 580060174,
+   "repetition": 0,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 203843976,
+   "repetition": 1,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 2143615829,
+   "repetition": 2,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 1253899777,
+   "repetition": 3,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 454587822,
+   "repetition": 4,
+   "seed": 2026
+  },
+  {
+   "effective_seed": 2132824490,
+   "repetition": 0,
+   "seed": 9999
+  },
+  {
+   "effective_seed": 647613994,
+   "repetition": 1,
+   "seed": 9999
+  },
+  {
+   "effective_seed": 1488876383,
+   "repetition": 2,
+   "seed": 9999
+  },
+  {
+   "effective_seed": 1719803289,
+   "repetition": 3,
+   "seed": 9999
+  },
+  {
+   "effective_seed": 1537096602,
+   "repetition": 4,
+   "seed": 9999
+  }
+ ],
+ "experiment": "E13",
+ "levels": {
+  "C": {
+   "box_failures": {
+    "dlinear": [],
+    "lightgbm": [],
+    "mlp_data_only_simple": []
+   },
+   "draws": 20,
+   "pooled_members": [
+    "S",
+    "L",
+    "A",
+    "C"
+   ],
+   "signature": {
+    "day_ahead": {
+     "pairs_evaluated": 153,
+     "pooled": {
+      "members": [
+       "S",
+       "L",
+       "A",
+       "C"
+      ],
+      "nrmse": {
+       "assimilated": 31.433166063063936,
+       "signature": 32.30207731081114,
+       "strongest_box": 33.414144179919774
+      }
+     },
+     "strongest_box": "lightgbm",
+     "t_cool": 26.0,
+     "t_heat": 23.0,
+     "units": {
+      "A": {
+       "ar_phi": [
+        0.6414833306543645,
+        0.04671163069703075,
+        0.053956416778059936,
+        0.09945617173733098,
+        0.0580833502493666,
+        0.04246164139555186
+       ],
+       "b_cool": 0.2097096975280648,
+       "b_heat": -0.8171821276362035,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 68.69980681952507,
+        "signature": 70.27962978338994,
+        "strongest_box": 65.92704087086523
+       }
+      },
+      "C": {
+       "ar_phi": [
+        0.7432371707038659,
+        -0.009163379167491588,
+        0.007891007474008461,
+        0.11844136799310093,
+        0.05550017304870272,
+        0.07386574173007855
+       ],
+       "b_cool": -1.5160899030227117,
+       "b_heat": 7.763094695856003,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 78.81185669151803,
+        "signature": 94.78053208285611,
+        "strongest_box": 84.87935803369606
+       }
+      },
+      "L": {
+       "ar_phi": [
+        0.7225309871648501,
+        0.023329572277687047,
+        0.036311300675787875,
+        0.0422316108078753,
+        0.04098420385050252,
+        0.06969267817078396
+       ],
+       "b_cool": -0.48340976812706526,
+       "b_heat": 6.913714354187103,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 18.83638457180348,
+        "signature": 18.730337065546937,
+        "strongest_box": 19.93581954358843
+       }
+      },
+      "S": {
+       "ar_phi": [
+        0.8699803125793264,
+        0.004186077549393967,
+        -0.011494306230661238,
+        0.01822014622607118,
+        0.0042124719707296865,
+        0.08710305422130024
+       ],
+       "b_cool": -0.3247720963853706,
+       "b_heat": 0.9626872038591979,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 17.209985669434495,
+        "signature": 18.700396207725046,
+        "strongest_box": 23.0529809614713
+       }
+      }
+     },
+     "validation_pooled_nrmse": 26.346427979352374
+    },
+    "one_step": {
+     "pairs_evaluated": 153,
+     "pooled": {
+      "members": [
+       "S",
+       "L",
+       "A",
+       "C"
+      ],
+      "nrmse": {
+       "assimilated": 19.585035341416756,
+       "signature": 19.656294990598393,
+       "strongest_box": 19.661318182043885
+      }
+     },
+     "strongest_box": "lightgbm",
+     "t_cool": 26.0,
+     "t_heat": 23.0,
+     "units": {
+      "A": {
+       "ar_phi": [
+        0.6414833306543645,
+        0.04671163069703075,
+        0.053956416778059936,
+        0.09945617173733098,
+        0.0580833502493666,
+        0.04246164139555186
+       ],
+       "b_cool": 0.2097096975280648,
+       "b_heat": -0.8171821276362035,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 44.31389581347843,
+        "signature": 45.286435371706276,
+        "strongest_box": 41.582856402284506
+       }
+      },
+      "C": {
+       "ar_phi": [
+        0.7432371707038659,
+        -0.009163379167491588,
+        0.007891007474008461,
+        0.11844136799310093,
+        0.05550017304870272,
+        0.07386574173007855
+       ],
+       "b_cool": -1.5160899030227117,
+       "b_heat": 7.763094695856003,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 52.64813054007622,
+        "signature": 58.39715406954863,
+        "strongest_box": 50.37964498611299
+       }
+      },
+      "L": {
+       "ar_phi": [
+        0.7225309871648501,
+        0.023329572277687047,
+        0.036311300675787875,
+        0.0422316108078753,
+        0.04098420385050252,
+        0.06969267817078396
+       ],
+       "b_cool": -0.48340976812706526,
+       "b_heat": 6.913714354187103,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 11.584909582239787,
+        "signature": 11.360397280520921,
+        "strongest_box": 11.711633244227858
+       }
+      },
+      "S": {
+       "ar_phi": [
+        0.8699803125793264,
+        0.004186077549393967,
+        -0.011494306230661238,
+        0.01822014622607118,
+        0.0042124719707296865,
+        0.08710305422130024
+       ],
+       "b_cool": -0.3247720963853706,
+       "b_heat": 0.9626872038591979,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 10.01062445512558,
+        "signature": 9.984738051744264,
+        "strongest_box": 12.368647167478107
+       }
+      }
+     },
+     "validation_pooled_nrmse": 16.777732777145197
+    }
+   },
+   "strata": [
+    {
+     "excess": 8.076957962243661,
+     "hours": 1,
+     "mode": "one_step",
+     "share_excess": -0.02613877085935096,
+     "share_hours": 0.0008680555555555555,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "S"
+    },
+    {
+     "excess": -317.0799331099517,
+     "hours": 1151,
+     "mode": "one_step",
+     "share_excess": 1.0261387708593508,
+     "share_hours": 0.9991319444444444,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "S"
+    },
+    {
+     "excess": 8.754521488048283,
+     "hours": 2,
+     "mode": "one_step",
+     "share_excess": -0.028331511966392848,
+     "share_hours": 0.001736111111111111,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "S"
+    },
+    {
+     "excess": -317.7574966357563,
+     "hours": 1150,
+     "mode": "one_step",
+     "share_excess": 1.0283315119663927,
+     "share_hours": 0.9982638888888888,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "S"
+    },
+    {
+     "excess": -1.6156052124828681,
+     "hours": 308,
+     "mode": "one_step",
+     "share_excess": 0.0052284454921852595,
+     "share_hours": 0.2673611111111111,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "S"
+    },
+    {
+     "excess": -8.847332864682677,
+     "hours": 387,
+     "mode": "one_step",
+     "share_excess": 0.02863186951663983,
+     "share_hours": 0.3359375,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "S"
+    },
+    {
+     "excess": -298.5400370705425,
+     "hours": 457,
+     "mode": "one_step",
+     "share_excess": 0.9661396849911749,
+     "share_hours": 0.3967013888888889,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "S"
+    },
+    {
+     "excess": -1000.1513783362931,
+     "hours": 2,
+     "mode": "one_step",
+     "share_excess": 1.8004163505014397,
+     "share_hours": 0.001736111111111111,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "L"
+    },
+    {
+     "excess": 444.640216677637,
+     "hours": 1150,
+     "mode": "one_step",
+     "share_excess": -0.8004163505014399,
+     "share_hours": 0.9982638888888888,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "L"
+    },
+    {
+     "excess": -810.0208691361701,
+     "hours": 2,
+     "mode": "one_step",
+     "share_excess": 1.4581540841008374,
+     "share_hours": 0.001736111111111111,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "L"
+    },
+    {
+     "excess": 254.50970747751398,
+     "hours": 1150,
+     "mode": "one_step",
+     "share_excess": -0.45815408410083763,
+     "share_hours": 0.9982638888888888,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "L"
+    },
+    {
+     "excess": 452.24289554325713,
+     "hours": 308,
+     "mode": "one_step",
+     "share_excess": -0.8141022660875821,
+     "share_hours": 0.2673611111111111,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "L"
+    },
+    {
+     "excess": 236.59115634944675,
+     "hours": 387,
+     "mode": "one_step",
+     "share_excess": -0.4258981145275789,
+     "share_hours": 0.3359375,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "L"
+    },
+    {
+     "excess": -1244.3452135513605,
+     "hours": 457,
+     "mode": "one_step",
+     "share_excess": 2.240000380615162,
+     "share_hours": 0.3967013888888889,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "L"
+    },
+    {
+     "excess": 166.3050326492149,
+     "hours": 659,
+     "mode": "one_step",
+     "share_excess": 0.8499310143878652,
+     "share_hours": 0.5720486111111112,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "A"
+    },
+    {
+     "excess": 29.363827333486924,
+     "hours": 493,
+     "mode": "one_step",
+     "share_excess": 0.15006898561213497,
+     "share_hours": 0.4279513888888889,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "A"
+    },
+    {
+     "excess": 107.92908534852411,
+     "hours": 82,
+     "mode": "one_step",
+     "share_excess": 0.5515905052958638,
+     "share_hours": 0.07118055555555555,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "A"
+    },
+    {
+     "excess": 87.73977463417766,
+     "hours": 1070,
+     "mode": "one_step",
+     "share_excess": 0.4484094947041361,
+     "share_hours": 0.9288194444444444,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "A"
+    },
+    {
+     "excess": 97.38448254621831,
+     "hours": 308,
+     "mode": "one_step",
+     "share_excess": 0.49770046472815166,
+     "share_hours": 0.2673611111111111,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "A"
+    },
+    {
+     "excess": 13.048340915069957,
+     "hours": 387,
+     "mode": "one_step",
+     "share_excess": 0.06668583297425816,
+     "share_hours": 0.3359375,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "A"
+    },
+    {
+     "excess": 85.23603652141351,
+     "hours": 457,
+     "mode": "one_step",
+     "share_excess": 0.43561370229759017,
+     "share_hours": 0.3967013888888889,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "A"
+    },
+    {
+     "excess": 642.1387952319258,
+     "hours": 724,
+     "mode": "one_step",
+     "share_excess": 1.5440632594346313,
+     "share_hours": 0.6284722222222222,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "C"
+    },
+    {
+     "excess": -226.26283204953052,
+     "hours": 428,
+     "mode": "one_step",
+     "share_excess": -0.5440632594346311,
+     "share_hours": 0.3715277777777778,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "C"
+    },
+    {
+     "excess": -267.1996646347992,
+     "hours": 86,
+     "mode": "one_step",
+     "share_excess": -0.6424984569680711,
+     "share_hours": 0.07465277777777778,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "C"
+    },
+    {
+     "excess": 683.0756278171943,
+     "hours": 1066,
+     "mode": "one_step",
+     "share_excess": 1.642498456968071,
+     "share_hours": 0.9253472222222222,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "C"
+    },
+    {
+     "excess": -69.730441152091,
+     "hours": 308,
+     "mode": "one_step",
+     "share_excess": -0.1676712465382583,
+     "share_hours": 0.2673611111111111,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "C"
+    },
+    {
+     "excess": 158.7458390371381,
+     "hours": 387,
+     "mode": "one_step",
+     "share_excess": 0.3817143886421617,
+     "share_hours": 0.3359375,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "C"
+    },
+    {
+     "excess": 326.8605652973481,
+     "hours": 457,
+     "mode": "one_step",
+     "share_excess": 0.7859568578960967,
+     "share_hours": 0.3967013888888889,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "C"
+    },
+    {
+     "excess": 2.9658840591150053,
+     "hours": 1,
+     "mode": "day_ahead",
+     "share_excess": -0.0021530005099013256,
+     "share_hours": 0.0008680555555555555,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "S"
+    },
+    {
+     "excess": -1380.524340490198,
+     "hours": 1151,
+     "mode": "day_ahead",
+     "share_excess": 1.0021530005099013,
+     "share_hours": 0.9991319444444444,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "S"
+    },
+    {
+     "excess": 1.7672505861182584,
+     "hours": 2,
+     "mode": "day_ahead",
+     "share_excess": -0.0012828860930495626,
+     "share_hours": 0.001736111111111111,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "S"
+    },
+    {
+     "excess": -1379.3257070172015,
+     "hours": 1150,
+     "mode": "day_ahead",
+     "share_excess": 1.0012828860930496,
+     "share_hours": 0.9982638888888888,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "S"
+    },
+    {
+     "excess": -115.00866642461685,
+     "hours": 308,
+     "mode": "day_ahead",
+     "share_excess": 0.08348732199907956,
+     "share_hours": 0.2673611111111111,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "S"
+    },
+    {
+     "excess": -420.1376147894038,
+     "hours": 387,
+     "mode": "day_ahead",
+     "share_excess": 0.3049871407111663,
+     "share_hours": 0.3359375,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "S"
+    },
+    {
+     "excess": -842.4121752170624,
+     "hours": 457,
+     "mode": "day_ahead",
+     "share_excess": 0.6115255372897541,
+     "share_hours": 0.3967013888888889,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "S"
+    },
+    {
+     "excess": -222.75849737635144,
+     "hours": 2,
+     "mode": "day_ahead",
+     "share_excess": 0.027771583546408705,
+     "share_hours": 0.001736111111111111,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "L"
+    },
+    {
+     "excess": -7798.336050729011,
+     "hours": 1150,
+     "mode": "day_ahead",
+     "share_excess": 0.9722284164535913,
+     "share_hours": 0.9982638888888888,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "L"
+    },
+    {
+     "excess": -194.48785203675516,
+     "hours": 2,
+     "mode": "day_ahead",
+     "share_excess": 0.0242470464436421,
+     "share_hours": 0.001736111111111111,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "L"
+    },
+    {
+     "excess": -7826.606696068608,
+     "hours": 1150,
+     "mode": "day_ahead",
+     "share_excess": 0.9757529535563579,
+     "share_hours": 0.9982638888888888,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "L"
+    },
+    {
+     "excess": -3765.3455503660653,
+     "hours": 308,
+     "mode": "day_ahead",
+     "share_excess": 0.4694303910499928,
+     "share_hours": 0.2673611111111111,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "L"
+    },
+    {
+     "excess": -3905.1216214382403,
+     "hours": 387,
+     "mode": "day_ahead",
+     "share_excess": 0.48685645057764054,
+     "share_hours": 0.3359375,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "L"
+    },
+    {
+     "excess": -350.6273763010573,
+     "hours": 457,
+     "mode": "day_ahead",
+     "share_excess": 0.043713158372366764,
+     "share_hours": 0.3967013888888889,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "L"
+    },
+    {
+     "excess": -272.17787895305656,
+     "hours": 659,
+     "mode": "day_ahead",
+     "share_excess": -0.8741600050359541,
+     "share_hours": 0.5720486111111112,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "A"
+    },
+    {
+     "excess": 583.5372152130835,
+     "hours": 493,
+     "mode": "day_ahead",
+     "share_excess": 1.874160005035954,
+     "share_hours": 0.4279513888888889,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "A"
+    },
+    {
+     "excess": 79.78380692204502,
+     "hours": 82,
+     "mode": "day_ahead",
+     "share_excess": 0.25624350270137647,
+     "share_hours": 0.07118055555555555,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "A"
+    },
+    {
+     "excess": 231.57552933798203,
+     "hours": 1070,
+     "mode": "day_ahead",
+     "share_excess": 0.7437564972986236,
+     "share_hours": 0.9288194444444444,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "A"
+    },
+    {
+     "excess": 123.40010727440844,
+     "hours": 308,
+     "mode": "day_ahead",
+     "share_excess": 0.39632698590850257,
+     "share_hours": 0.2673611111111111,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "A"
+    },
+    {
+     "excess": 142.7866222346518,
+     "hours": 387,
+     "mode": "day_ahead",
+     "share_excess": 0.4585911055366771,
+     "share_hours": 0.3359375,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "A"
+    },
+    {
+     "excess": 45.17260675096685,
+     "hours": 457,
+     "mode": "day_ahead",
+     "share_excess": 0.1450819085548205,
+     "share_hours": 0.3967013888888889,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "A"
+    },
+    {
+     "excess": 1253.0484765197657,
+     "hours": 724,
+     "mode": "day_ahead",
+     "share_excess": -0.7090210703211156,
+     "share_hours": 0.6284722222222222,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "C"
+    },
+    {
+     "excess": -3020.3421846633896,
+     "hours": 428,
+     "mode": "day_ahead",
+     "share_excess": 1.7090210703211155,
+     "share_hours": 0.3715277777777778,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "C"
+    },
+    {
+     "excess": 27.83736138837077,
+     "hours": 86,
+     "mode": "day_ahead",
+     "share_excess": -0.015751406379198453,
+     "share_hours": 0.07465277777777778,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "C"
+    },
+    {
+     "excess": -1795.1310695319949,
+     "hours": 1066,
+     "mode": "day_ahead",
+     "share_excess": 1.0157514063791984,
+     "share_hours": 0.9253472222222222,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "C"
+    },
+    {
+     "excess": -145.52190672829732,
+     "hours": 308,
+     "mode": "day_ahead",
+     "share_excess": 0.08234166514469991,
+     "share_hours": 0.2673611111111111,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "C"
+    },
+    {
+     "excess": -900.6988521030703,
+     "hours": 387,
+     "mode": "day_ahead",
+     "share_excess": 0.509648649770371,
+     "share_hours": 0.3359375,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "C"
+    },
+    {
+     "excess": -721.0729493122565,
+     "hours": 457,
+     "mode": "day_ahead",
+     "share_excess": 0.40800968508492896,
+     "share_hours": 0.3967013888888889,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "C"
+    }
+   ],
+   "strongest_box": {
+    "day_ahead": {
+     "box": "lightgbm",
+     "validation_pooled_nrmse": {
+      "dlinear": 31.481600525972176,
+      "lightgbm": 27.37046888064644,
+      "mlp_data_only_simple": 34.94537389824093
+     }
+    },
+    "one_step": {
+     "box": "lightgbm",
+     "validation_pooled_nrmse": {
+      "dlinear": 17.429159747130733,
+      "lightgbm": 16.502392020164372,
+      "mlp_data_only_simple": 20.845522725671763
+     }
+    }
+   },
+   "units": {
+    "A": {
+     "dataset": null,
+     "descriptive": false,
+     "test_origins": 48,
+     "validation_origins": 24
+    },
+    "C": {
+     "dataset": null,
+     "descriptive": false,
+     "test_origins": 48,
+     "validation_origins": 24
+    },
+    "L": {
+     "dataset": null,
+     "descriptive": false,
+     "test_origins": 48,
+     "validation_origins": 24
+    },
+    "S": {
+     "dataset": null,
+     "descriptive": false,
+     "test_origins": 48,
+     "validation_origins": 24
+    }
+   }
+  },
+  "P": {
+   "box_failures": {
+    "dlinear": [],
+    "lightgbm": [],
+    "mlp_data_only_simple": []
+   },
+   "draws": 20,
+   "pooled_members": [
+    "Y1",
+    "Y2",
+    "N2"
+   ],
+   "signature": {
+    "day_ahead": {
+     "pairs_evaluated": 153,
+     "pooled": {
+      "members": [
+       "Y1",
+       "Y2",
+       "N2"
+      ],
+      "nrmse": {
+       "assimilated": 107.91923144191155,
+       "signature": 106.76026424024445,
+       "strongest_box": 87.13526144719624
+      }
+     },
+     "strongest_box": "lightgbm",
+     "t_cool": 17.0,
+     "t_heat": 10.0,
+     "units": {
+      "N2": {
+       "ar_phi": [
+        0.8948479563970198,
+        -0.296626400046557,
+        0.10805110243459058,
+        0.01859475414180788,
+        0.01122056187237528,
+        0.10424881262460713
+       ],
+       "b_cool": 0.0,
+       "b_heat": 0.00023991656178108323,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 134.92066486442482,
+        "signature": 134.88069014060537,
+        "strongest_box": 122.29892250827842
+       }
+      },
+      "O5": {
+       "ar_phi": [
+        0.9659147460631398,
+        -0.4192072380043573,
+        0.17391124713985448,
+        -0.11485127542537346,
+        -0.1123788443654531,
+        -0.07000588425762204
+       ],
+       "b_cool": 0.396022843493657,
+       "b_heat": 0.03510128316757384,
+       "descriptive": true,
+       "nrmse": {
+        "assimilated": 372.63975208595724,
+        "signature": 259.1335453251107,
+        "strongest_box": 143.66199459310866
+       }
+      },
+      "Y1": {
+       "ar_phi": [
+        0.1437253462316901,
+        0.14332008693709383,
+        0.05480411169997626,
+        0.03417590153091085,
+        0.010320263316598114,
+        0.4659818512176515
+       ],
+       "b_cool": 0.228863200102145,
+       "b_heat": 0.0030389193609426583,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 102.3223906216795,
+        "signature": 116.47945162788274,
+        "strongest_box": 69.38950964867765
+       }
+      },
+      "Y2": {
+       "ar_phi": [
+        0.6216587543830132,
+        -0.04107626292032187,
+        0.07438636055453028,
+        0.09691913978397539,
+        0.09619435841246207,
+        0.07362821084800014
+       ],
+       "b_cool": 0.08102995914311929,
+       "b_heat": 0.08563602695527883,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 76.34586900468624,
+        "signature": 55.2730644966305,
+        "strongest_box": 51.325979376023405
+       }
+      }
+     },
+     "validation_pooled_nrmse": 182.18325988297835
+    },
+    "one_step": {
+     "pairs_evaluated": 153,
+     "pooled": {
+      "members": [
+       "Y1",
+       "Y2",
+       "N2"
+      ],
+      "nrmse": {
+       "assimilated": 69.30147653261893,
+       "signature": 72.87583545922286,
+       "strongest_box": 56.52519314827644
+      }
+     },
+     "strongest_box": "lightgbm",
+     "t_cool": 26.0,
+     "t_heat": 10.0,
+     "units": {
+      "N2": {
+       "ar_phi": [
+        0.8948479563970198,
+        -0.296626400046557,
+        0.10805110243459058,
+        0.01859475414180788,
+        0.01122056187237528,
+        0.10424881262460713
+       ],
+       "b_cool": null,
+       "b_heat": 0.00023991656178108323,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 82.30688777508362,
+        "signature": 82.29781140759192,
+        "strongest_box": 74.63504606956616
+       }
+      },
+      "O5": {
+       "ar_phi": [
+        1.0000086220250906,
+        -0.43194175571707805,
+        0.18573344198925115,
+        -0.09083030738045834,
+        -0.10107219118513817,
+        -0.08953953219803185
+       ],
+       "b_cool": null,
+       "b_heat": 0.03314706922098584,
+       "descriptive": true,
+       "nrmse": {
+        "assimilated": 134.691976045189,
+        "signature": 133.54021011019213,
+        "strongest_box": 62.7072066026141
+       }
+      },
+      "Y1": {
+       "ar_phi": [
+        0.21415063001893894,
+        0.19026279596636633,
+        0.08171075338726176,
+        0.048997208834299845,
+        0.01111278725507296,
+        0.37799903849366157
+       ],
+       "b_cool": 0.495269859432718,
+       "b_heat": -0.04547401879904922,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 78.34496358855388,
+        "signature": 90.83901673133587,
+        "strongest_box": 54.83785866548112
+       }
+      },
+      "Y2": {
+       "ar_phi": [
+        0.7057484611652927,
+        -0.051027973977487304,
+        0.028516204758792078,
+        0.12184817973990372,
+        0.06153234412819261,
+        0.10796241017413404
+       ],
+       "b_cool": 0.20204914739876767,
+       "b_heat": 0.06652671251539963,
+       "descriptive": false,
+       "nrmse": {
+        "assimilated": 41.658176009998876,
+        "signature": 38.59441566756955,
+        "strongest_box": 31.988615321158722
+       }
+      }
+     },
+     "validation_pooled_nrmse": 145.0569782606569
+    }
+   },
+   "strata": [
+    {
+     "excess": 43.49666901147685,
+     "hours": 569,
+     "mode": "one_step",
+     "share_excess": 0.454529942807425,
+     "share_hours": 0.38866120218579236,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "Y1"
+    },
+    {
+     "excess": 52.19926851646174,
+     "hours": 895,
+     "mode": "one_step",
+     "share_excess": 0.5454700571925749,
+     "share_hours": 0.6113387978142076,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "Y1"
+    },
+    {
+     "excess": 7.149828243594209,
+     "hours": 116,
+     "mode": "one_step",
+     "share_excess": 0.07471402055606388,
+     "share_hours": 0.07923497267759563,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "Y1"
+    },
+    {
+     "excess": 88.54610928434438,
+     "hours": 1348,
+     "mode": "one_step",
+     "share_excess": 0.9252859794439361,
+     "share_hours": 0.9207650273224044,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "Y1"
+    },
+    {
+     "excess": 0.3319964926449175,
+     "hours": 12,
+     "mode": "one_step",
+     "share_excess": 0.003469285125588435,
+     "share_hours": 0.00819672131147541,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "Y1"
+    },
+    {
+     "excess": 28.387058797699837,
+     "hours": 386,
+     "mode": "one_step",
+     "share_excess": 0.29663807608773557,
+     "share_hours": 0.26366120218579236,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "Y1"
+    },
+    {
+     "excess": 66.97688223759384,
+     "hours": 1066,
+     "mode": "one_step",
+     "share_excess": 0.699892638786676,
+     "share_hours": 0.7281420765027322,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "Y1"
+    },
+    {
+     "excess": 0.0,
+     "hours": 0,
+     "mode": "one_step",
+     "share_excess": 0.0,
+     "share_hours": 0.0,
+     "stratifier": "season",
+     "stratum": "heating",
+     "unit": "Y1"
+    },
+    {
+     "excess": 44.80958291017626,
+     "hours": 720,
+     "mode": "one_step",
+     "share_excess": 0.46824958370979985,
+     "share_hours": 0.4918032786885246,
+     "stratifier": "season",
+     "stratum": "cooling",
+     "unit": "Y1"
+    },
+    {
+     "excess": 50.886354617762336,
+     "hours": 744,
+     "mode": "one_step",
+     "share_excess": 0.5317504162902001,
+     "share_hours": 0.5081967213114754,
+     "stratifier": "season",
+     "stratum": "shoulder",
+     "unit": "Y1"
+    },
+    {
+     "excess": 6.063688910380118,
+     "hours": 637,
+     "mode": "one_step",
+     "share_excess": 0.19572703237941666,
+     "share_hours": 0.43510928961748635,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "Y2"
+    },
+    {
+     "excess": 24.916645469930017,
+     "hours": 827,
+     "mode": "one_step",
+     "share_excess": 0.8042729676205832,
+     "share_hours": 0.5648907103825137,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "Y2"
+    },
+    {
+     "excess": 7.772645721859795,
+     "hours": 127,
+     "mode": "one_step",
+     "share_excess": 0.25088966524518136,
+     "share_hours": 0.08674863387978142,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "Y2"
+    },
+    {
+     "excess": 23.207688658450348,
+     "hours": 1337,
+     "mode": "one_step",
+     "share_excess": 0.7491103347548187,
+     "share_hours": 0.9132513661202186,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "Y2"
+    },
+    {
+     "excess": 30.46343681573428,
+     "hours": 1273,
+     "mode": "one_step",
+     "share_excess": 0.9833153006603964,
+     "share_hours": 0.869535519125683,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "Y2"
+    },
+    {
+     "excess": 0.5168975645758586,
+     "hours": 191,
+     "mode": "one_step",
+     "share_excess": 0.016684699339603575,
+     "share_hours": 0.13046448087431695,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "Y2"
+    },
+    {
+     "excess": 0.0,
+     "hours": 0,
+     "mode": "one_step",
+     "share_excess": 0.0,
+     "share_hours": 0.0,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "Y2"
+    },
+    {
+     "excess": 31.271208639585783,
+     "hours": 1416,
+     "mode": "one_step",
+     "share_excess": 1.0093889967650094,
+     "share_hours": 0.9672131147540983,
+     "stratifier": "season",
+     "stratum": "heating",
+     "unit": "Y2"
+    },
+    {
+     "excess": 0.0,
+     "hours": 0,
+     "mode": "one_step",
+     "share_excess": 0.0,
+     "share_hours": 0.0,
+     "stratifier": "season",
+     "stratum": "cooling",
+     "unit": "Y2"
+    },
+    {
+     "excess": -0.29087425927564464,
+     "hours": 48,
+     "mode": "one_step",
+     "share_excess": -0.009388996765009506,
+     "share_hours": 0.03278688524590164,
+     "stratifier": "season",
+     "stratum": "shoulder",
+     "unit": "Y2"
+    },
+    {
+     "excess": 82.57663620717952,
+     "hours": 277,
+     "mode": "one_step",
+     "share_excess": 1.8894326970679782,
+     "share_hours": 0.46166666666666667,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "N2"
+    },
+    {
+     "excess": -38.87217595552729,
+     "hours": 323,
+     "mode": "one_step",
+     "share_excess": -0.8894326970679781,
+     "share_hours": 0.5383333333333333,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "N2"
+    },
+    {
+     "excess": -1.7109011438682873,
+     "hours": 53,
+     "mode": "one_step",
+     "share_excess": -0.03914706036905255,
+     "share_hours": 0.08833333333333333,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "N2"
+    },
+    {
+     "excess": 45.415361395520534,
+     "hours": 547,
+     "mode": "one_step",
+     "share_excess": 1.039147060369053,
+     "share_hours": 0.9116666666666666,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "N2"
+    },
+    {
+     "excess": 0.0,
+     "hours": 0,
+     "mode": "one_step",
+     "share_excess": 0.0,
+     "share_hours": 0.0,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "N2"
+    },
+    {
+     "excess": -1.5200902398532603,
+     "hours": 27,
+     "mode": "one_step",
+     "share_excess": -0.03478112373658233,
+     "share_hours": 0.045,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "N2"
+    },
+    {
+     "excess": 45.22455049150548,
+     "hours": 573,
+     "mode": "one_step",
+     "share_excess": 1.0347811237365823,
+     "share_hours": 0.955,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "N2"
+    },
+    {
+     "excess": 20.71416548064753,
+     "hours": 160,
+     "mode": "one_step",
+     "share_excess": 1.1096086429613705,
+     "share_hours": 0.7407407407407407,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "O5"
+    },
+    {
+     "excess": -2.0461732907483237,
+     "hours": 56,
+     "mode": "one_step",
+     "share_excess": -0.10960864296137092,
+     "share_hours": 0.25925925925925924,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "O5"
+    },
+    {
+     "excess": 1.02457517217589,
+     "hours": 15,
+     "mode": "one_step",
+     "share_excess": 0.05488405832579372,
+     "share_hours": 0.06944444444444445,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "O5"
+    },
+    {
+     "excess": 17.64341701772332,
+     "hours": 201,
+     "mode": "one_step",
+     "share_excess": 0.9451159416742061,
+     "share_hours": 0.9305555555555556,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "O5"
+    },
+    {
+     "excess": -0.7685996890893976,
+     "hours": 26,
+     "mode": "one_step",
+     "share_excess": -0.04117205970898508,
+     "share_hours": 0.12037037037037036,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "O5"
+    },
+    {
+     "excess": 0.09767267849212731,
+     "hours": 38,
+     "mode": "one_step",
+     "share_excess": 0.005232093387363616,
+     "share_hours": 0.17592592592592593,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "O5"
+    },
+    {
+     "excess": 19.338919200496477,
+     "hours": 152,
+     "mode": "one_step",
+     "share_excess": 1.035939966321621,
+     "share_hours": 0.7037037037037037,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "O5"
+    },
+    {
+     "excess": 88.69363386755707,
+     "hours": 569,
+     "mode": "day_ahead",
+     "share_excess": 0.5131167451713687,
+     "share_hours": 0.38866120218579236,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "Y1"
+    },
+    {
+     "excess": 84.15910325747187,
+     "hours": 895,
+     "mode": "day_ahead",
+     "share_excess": 0.4868832548286312,
+     "share_hours": 0.6113387978142076,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "Y1"
+    },
+    {
+     "excess": 21.27804917605887,
+     "hours": 116,
+     "mode": "day_ahead",
+     "share_excess": 0.12309928977675313,
+     "share_hours": 0.07923497267759563,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "Y1"
+    },
+    {
+     "excess": 151.5746879489701,
+     "hours": 1348,
+     "mode": "day_ahead",
+     "share_excess": 0.8769007102232471,
+     "share_hours": 0.9207650273224044,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "Y1"
+    },
+    {
+     "excess": -2.4128797575916763,
+     "hours": 12,
+     "mode": "day_ahead",
+     "share_excess": -0.013959164302075106,
+     "share_hours": 0.00819672131147541,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "Y1"
+    },
+    {
+     "excess": 75.52491941717922,
+     "hours": 386,
+     "mode": "day_ahead",
+     "share_excess": 0.4369321578202725,
+     "share_hours": 0.26366120218579236,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "Y1"
+    },
+    {
+     "excess": 99.74069746544141,
+     "hours": 1066,
+     "mode": "day_ahead",
+     "share_excess": 0.5770270064818027,
+     "share_hours": 0.7281420765027322,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "Y1"
+    },
+    {
+     "excess": 0.0,
+     "hours": 0,
+     "mode": "day_ahead",
+     "share_excess": 0.0,
+     "share_hours": 0.0,
+     "stratifier": "season",
+     "stratum": "heating",
+     "unit": "Y1"
+    },
+    {
+     "excess": 78.05315777765688,
+     "hours": 720,
+     "mode": "day_ahead",
+     "share_excess": 0.4515587029507029,
+     "share_hours": 0.4918032786885246,
+     "stratifier": "season",
+     "stratum": "cooling",
+     "unit": "Y1"
+    },
+    {
+     "excess": 94.79957934737207,
+     "hours": 744,
+     "mode": "day_ahead",
+     "share_excess": 0.5484412970492972,
+     "share_hours": 0.5081967213114754,
+     "stratifier": "season",
+     "stratum": "shoulder",
+     "unit": "Y1"
+    },
+    {
+     "excess": 57.302238679329854,
+     "hours": 637,
+     "mode": "day_ahead",
+     "share_excess": 0.4123495514249412,
+     "share_hours": 0.43510928961748635,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "Y2"
+    },
+    {
+     "excess": 81.66296325022876,
+     "hours": 827,
+     "mode": "day_ahead",
+     "share_excess": 0.587650448575059,
+     "share_hours": 0.5648907103825137,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "Y2"
+    },
+    {
+     "excess": 23.809748354907168,
+     "hours": 127,
+     "mode": "day_ahead",
+     "share_excess": 0.17133604689738313,
+     "share_hours": 0.08674863387978142,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "Y2"
+    },
+    {
+     "excess": 115.15545357465143,
+     "hours": 1337,
+     "mode": "day_ahead",
+     "share_excess": 0.828663953102617,
+     "share_hours": 0.9132513661202186,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "Y2"
+    },
+    {
+     "excess": 128.31407670721936,
+     "hours": 1273,
+     "mode": "day_ahead",
+     "share_excess": 0.9233540118357235,
+     "share_hours": 0.869535519125683,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "Y2"
+    },
+    {
+     "excess": 10.651125222339262,
+     "hours": 191,
+     "mode": "day_ahead",
+     "share_excess": 0.07664598816427665,
+     "share_hours": 0.13046448087431695,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "Y2"
+    },
+    {
+     "excess": 0.0,
+     "hours": 0,
+     "mode": "day_ahead",
+     "share_excess": 0.0,
+     "share_hours": 0.0,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "Y2"
+    },
+    {
+     "excess": 140.27384246387066,
+     "hours": 1416,
+     "mode": "day_ahead",
+     "share_excess": 1.0094170376190683,
+     "share_hours": 0.9672131147540983,
+     "stratifier": "season",
+     "stratum": "heating",
+     "unit": "Y2"
+    },
+    {
+     "excess": 0.0,
+     "hours": 0,
+     "mode": "day_ahead",
+     "share_excess": 0.0,
+     "share_hours": 0.0,
+     "stratifier": "season",
+     "stratum": "cooling",
+     "unit": "Y2"
+    },
+    {
+     "excess": -1.3086405343120688,
+     "hours": 48,
+     "mode": "day_ahead",
+     "share_excess": -0.00941703761906825,
+     "share_hours": 0.03278688524590164,
+     "stratifier": "season",
+     "stratum": "shoulder",
+     "unit": "Y2"
+    },
+    {
+     "excess": 249.23324784909562,
+     "hours": 277,
+     "mode": "day_ahead",
+     "share_excess": 2.1149275811149213,
+     "share_hours": 0.46166666666666667,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "N2"
+    },
+    {
+     "excess": -131.38843364618663,
+     "hours": 323,
+     "mode": "day_ahead",
+     "share_excess": -1.114927581114921,
+     "share_hours": 0.5383333333333333,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "N2"
+    },
+    {
+     "excess": 51.243226174219146,
+     "hours": 53,
+     "mode": "day_ahead",
+     "share_excess": 0.43483649680152164,
+     "share_hours": 0.08833333333333333,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "N2"
+    },
+    {
+     "excess": 66.60158802868983,
+     "hours": 547,
+     "mode": "day_ahead",
+     "share_excess": 0.5651635031984783,
+     "share_hours": 0.9116666666666666,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "N2"
+    },
+    {
+     "excess": 0.0,
+     "hours": 0,
+     "mode": "day_ahead",
+     "share_excess": 0.0,
+     "share_hours": 0.0,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "N2"
+    },
+    {
+     "excess": -20.526053025290143,
+     "hours": 27,
+     "mode": "day_ahead",
+     "share_excess": -0.17417867017845795,
+     "share_hours": 0.045,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "N2"
+    },
+    {
+     "excess": 138.37086722819913,
+     "hours": 573,
+     "mode": "day_ahead",
+     "share_excess": 1.174178670178458,
+     "share_hours": 0.955,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "N2"
+    },
+    {
+     "excess": 163.38466460500865,
+     "hours": 160,
+     "mode": "day_ahead",
+     "share_excess": 1.051968550622235,
+     "share_hours": 0.7407407407407407,
+     "stratifier": "load_state",
+     "stratum": "near_zero",
+     "unit": "O5"
+    },
+    {
+     "excess": -8.071404994379291,
+     "hours": 56,
+     "mode": "day_ahead",
+     "share_excess": -0.05196855062223482,
+     "share_hours": 0.25925925925925924,
+     "stratifier": "load_state",
+     "stratum": "active",
+     "unit": "O5"
+    },
+    {
+     "excess": -0.15183477980762644,
+     "hours": 15,
+     "mode": "day_ahead",
+     "share_excess": -0.0009776034588951164,
+     "share_hours": 0.06944444444444445,
+     "stratifier": "switching",
+     "stratum": "switching",
+     "unit": "O5"
+    },
+    {
+     "excess": 155.46509439043695,
+     "hours": 201,
+     "mode": "day_ahead",
+     "share_excess": 1.0009776034588949,
+     "share_hours": 0.9305555555555556,
+     "stratifier": "switching",
+     "stratum": "rest",
+     "unit": "O5"
+    },
+    {
+     "excess": -1.4267198046372807,
+     "hours": 26,
+     "mode": "day_ahead",
+     "share_excess": -0.009186078562861084,
+     "share_hours": 0.12037037037037036,
+     "stratifier": "outdoor_tercile",
+     "stratum": "lower",
+     "unit": "O5"
+    },
+    {
+     "excess": -11.521925746963198,
+     "hours": 38,
+     "mode": "day_ahead",
+     "share_excess": -0.074185074576689,
+     "share_hours": 0.17592592592592593,
+     "stratifier": "outdoor_tercile",
+     "stratum": "middle",
+     "unit": "O5"
+    },
+    {
+     "excess": 168.26190516222982,
+     "hours": 152,
+     "mode": "day_ahead",
+     "share_excess": 1.08337115313955,
+     "share_hours": 0.7037037037037037,
+     "stratifier": "outdoor_tercile",
+     "stratum": "upper",
+     "unit": "O5"
+    }
+   ],
+   "strongest_box": {
+    "day_ahead": {
+     "box": "lightgbm",
+     "validation_pooled_nrmse": {
+      "dlinear": 167.27353630483952,
+      "lightgbm": 161.09763057990548,
+      "mlp_data_only_simple": 167.48507006738197
+     }
+    },
+    "one_step": {
+     "box": "lightgbm",
+     "validation_pooled_nrmse": {
+      "dlinear": 141.20583821392353,
+      "lightgbm": 123.83711474437868,
+      "mlp_data_only_simple": 137.18061246406714
+     }
+    }
+   },
+   "units": {
+    "N2": {
+     "dataset": "annex71",
+     "descriptive": false,
+     "test_origins": 25,
+     "validation_origins": 5
+    },
+    "O5": {
+     "dataset": "annex71",
+     "descriptive": true,
+     "test_origins": 9,
+     "validation_origins": 5
+    },
+    "Y1": {
+     "dataset": "nzertf",
+     "descriptive": false,
+     "test_origins": 61,
+     "validation_origins": 32
+    },
+    "Y2": {
+     "dataset": "nzertf",
+     "descriptive": false,
+     "test_origins": 61,
+     "validation_origins": 31
+    }
+   }
+  }
+ },
+ "note": "Exploratory (H10): no verdict; the strata and the balance-temperature grid were chosen after the public cases were seen and the signature is selected on the validation block, so its gain is descriptive.",
+ "scale": {
+  "bootstrap_repetitions": 2000,
+  "repetitions": 5,
+  "seeds": [
+   42,
+   1337,
+   2026,
+   9999
+  ]
+ },
+ "seconds": 141.63804489499307,
+ "verdict": null,
+ "workers": 16
+}

@@ -1,0 +1,54 @@
+{
+  "findings": {
+    "conductance_identifiability": {
+      "admissible": true,
+      "adopted": {
+        "matched": [
+          "A second family survives even with that scale fixed:",
+          "What the data support is therefore an effective aggregate conductance, not its decomposition"
+        ],
+        "revision": "research-concept-physics-informed-machine-learning-for-hourly-energy-demand-f-r17.md"
+      },
+      "adoption": {
+        "matched": [
+          "A second family survives even with that scale fixed:",
+          "What the data support is therefore an effective aggregate conductance, not its decomposition"
+        ],
+        "state": "adopted"
+      },
+      "impact": {
+        "citedElsewhere": 0,
+        "class": "local",
+        "equations": 0,
+        "introducesNotation": 0
+      },
+      "introduces": [],
+      "reasons": []
+    },
+    "cooling_sign": {
+      "admissible": true,
+      "adopted": {
+        "matched": [
+          "\\frac{|\\Phi^{(z)}_{HC,k}|}{\\mathrm{COP}"
+        ],
+        "revision": "research-concept-physics-informed-machine-learning-for-hourly-energy-demand-f-r17.md"
+      },
+      "adoption": {
+        "matched": [
+          "\\frac{|\\Phi^{(z)}_{HC,k}|}{\\mathrm{COP}"
+        ],
+        "state": "adopted"
+      },
+      "impact": {
+        "citedElsewhere": 0,
+        "class": "local",
+        "equations": 1,
+        "introducesNotation": 0
+      },
+      "introduces": [],
+      "reasons": []
+    }
+  },
+  "revision": "research-concept-physics-informed-machine-learning-for-hourly-energy-demand-f-r17.md",
+  "revisionSha256": "221c4173b5c11a9eaa83163acb5e74ea011f94648d48389ca02908867ff8b242"
+}

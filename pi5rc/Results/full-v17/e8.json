@@ -1,0 +1,286 @@
+{
+ "code_stamp": "f00e5fc621",
+ "dataset": "campus",
+ "draws": [
+  {
+   "effective_seed": 1297353400,
+   "repetition": 0,
+   "seed": 42
+  }
+ ],
+ "experiment": "e8",
+ "groups": {
+  "L": {
+   "at_bound": {
+    "central_80": [
+     []
+    ],
+    "first_80": [
+     []
+    ],
+    "last_80": [
+     []
+    ],
+    "nominal": [
+     []
+    ],
+    "shares_flat": [
+     []
+    ],
+    "tau_2.5h": [
+     [
+      "c_m"
+     ]
+    ],
+    "tau_9h": [
+     []
+    ]
+   },
+   "fit_failed": false,
+   "gate": true,
+   "state": "inconclusive",
+   "unidentifiable_fits": [
+    "tau_2.5h"
+   ],
+   "variants": {
+    "central_80": {
+     "diagnostics": {
+      "c_m_change": 0.3310798899642713,
+      "share_movement": [
+       0.008500796359450783,
+       0.011774487416675194,
+       0.010257371200658338,
+       0.000991621212938316,
+       0.012539441044944422
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.19395070995203842,
+     "rho_c_change": 0.040037738196883305,
+     "within_tolerance": false
+    },
+    "first_80": {
+     "diagnostics": {
+      "c_m_change": 0.3858978652104326,
+      "share_movement": [
+       0.011164261543511914,
+       0.014445646470354845,
+       0.012545394865912218,
+       0.0011932345361318347,
+       0.014633545256623297
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.23086626950330866,
+     "rho_c_change": 0.049695772147361726,
+     "within_tolerance": false
+    },
+    "last_80": {
+     "diagnostics": {
+      "c_m_change": 0.9821418239407704,
+      "share_movement": [
+       0.010783121180460657,
+       0.012753778193136278,
+       0.014971487678955397,
+       0.0020412485513222126,
+       0.014900896140309015
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.4491869823124616,
+     "rho_c_change": 0.05404619994592613,
+     "within_tolerance": false
+    },
+    "shares_flat": {
+     "diagnostics": {
+      "c_m_change": 0.7522402741021724,
+      "share_movement": [
+       0.03075716921574623,
+       0.133596154724283,
+       0.028448659513019225,
+       0.04198784006702305,
+       0.03240248592849441
+      ]
+     },
+     "interval": null,
+     "relative_change": 2.4006733722756404,
+     "rho_c_change": 0.1273627702532452,
+     "within_tolerance": false
+    },
+    "tau_2.5h": {
+     "diagnostics": {
+      "c_m_change": 4.979644298500914,
+      "share_movement": [
+       0.028221373757847883,
+       0.024441372490912383,
+       0.05409991022326388,
+       0.010131269240542863,
+       0.0401886397157854
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.19373395334907187,
+     "rho_c_change": 0.03998336544761148,
+     "within_tolerance": false
+    },
+    "tau_9h": {
+     "diagnostics": {
+      "c_m_change": 0.543268027383936,
+      "share_movement": [
+       0.005964322736118053,
+       0.006411759940504469,
+       0.006130581526932577,
+       0.0006721364922255835,
+       0.005905882239093316
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.7602731174572993,
+     "rho_c_change": 0.0761020066876659,
+     "within_tolerance": false
+    }
+   }
+  },
+  "S": {
+   "at_bound": {
+    "central_80": [
+     []
+    ],
+    "first_80": [
+     []
+    ],
+    "last_80": [
+     []
+    ],
+    "nominal": [
+     []
+    ],
+    "shares_flat": [
+     []
+    ],
+    "tau_2.5h": [
+     []
+    ],
+    "tau_9h": [
+     []
+    ]
+   },
+   "fit_failed": false,
+   "gate": false,
+   "state": "inconclusive",
+   "unidentifiable_fits": [],
+   "variants": {
+    "central_80": {
+     "diagnostics": {
+      "c_m_change": 2.8217663392643995,
+      "share_movement": [
+       0.29872704940335615,
+       0.5224086076828507,
+       0.38560328669498994,
+       0.5288255857339776,
+       0.08045925924050673
+      ]
+     },
+     "interval": null,
+     "relative_change": 1.1036817207866128,
+     "rho_c_change": 0.11113131643632544,
+     "within_tolerance": false
+    },
+    "first_80": {
+     "diagnostics": {
+      "c_m_change": 0.07406786058422872,
+      "share_movement": [
+       0.02062541792337169,
+       0.00021492384354401643,
+       0.0004530073457133018,
+       0.03701085861542941,
+       0.01571750950280032
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.09584117642048307,
+     "rho_c_change": 0.0177220401529863,
+     "within_tolerance": true
+    },
+    "last_80": {
+     "diagnostics": {
+      "c_m_change": 3.0941301379120087,
+      "share_movement": [
+       0.29873105135184974,
+       0.5223965126294087,
+       0.3856440863604291,
+       0.5288338457698267,
+       0.08047570186816133
+      ]
+     },
+     "interval": null,
+     "relative_change": 1.1045167286155377,
+     "rho_c_change": 0.11117341049163976,
+     "within_tolerance": false
+    },
+    "shares_flat": {
+     "diagnostics": {
+      "c_m_change": 0.2425020341095207,
+      "share_movement": [
+       0.07445641800677169,
+       0.0016152829392579154,
+       0.0014442825914681972,
+       0.0772824996329885,
+       0.0026550812784272015
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.012830349321659948,
+     "rho_c_change": 0.0026071676081461125,
+     "within_tolerance": true
+    },
+    "tau_2.5h": {
+     "diagnostics": {
+      "c_m_change": 0.3518775490955639,
+      "share_movement": [
+       0.05451794230955348,
+       0.002127571102613312,
+       7.671020148016655e-05,
+       0.05607737133462842,
+       0.0006448522790185873
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.451829263441858,
+     "rho_c_change": 0.15257843503989368,
+     "within_tolerance": false
+    },
+    "tau_9h": {
+     "diagnostics": {
+      "c_m_change": 0.7544751712683013,
+      "share_movement": [
+       0.015742322396799346,
+       0.002060538437445669,
+       0.0009830014666166991,
+       0.008171407795202423,
+       0.0064933776307680435
+      ]
+     },
+     "interval": null,
+     "relative_change": 0.618042842180848,
+     "rho_c_change": 0.07974142202562676,
+     "within_tolerance": false
+    }
+   }
+  }
+ },
+ "identifiability_rule": "v17 E3: a fit that did not succeed or left a physical parameter at a bound (1 per cent; C_m 1e-6 absolute)",
+ "scale": {
+  "bootstrap_repetitions": 2000,
+  "repetitions": 5,
+  "seeds": [
+   42,
+   1337,
+   2026,
+   9999
+  ]
+ },
+ "seconds": 322.2029317360066,
+ "verdict": "inconclusive",
+ "workers": 12
+}

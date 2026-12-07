@@ -1,0 +1,19 @@
+{
+  "run": "pi5rc-v18 at bcbe65506a80afcc111e78b81989e6f73db1f542: day-ahead forecasts of the median week after the 168 h input window, PSAO with its empirical band and the three stronger comparators (E14 full-v23), from Results/illustrative/forecasts.json",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2945c2dc80b59518648bd22a285145622f052eac7fb2797f2800136172fc6350"
+  },
+  "inputs": [
+    {
+      "path": "pi5rc/Results/illustrative/forecasts.json",
+      "sha256": "cd05c0306148c1cfdae086cbd202b9a67802d3a347efe890ee089a9250e288ac"
+    },
+    {
+      "path": "pi5rc/Results/full-v23/e14.json",
+      "sha256": "36090b6f2b4b5f40cfdf55fd7246096c4149a784c3dd7c30d44e2f019e8b28b2"
+    }
+  ],
+  "figureKind": "plot",
+  "printedWidthFraction": 1.0
+}

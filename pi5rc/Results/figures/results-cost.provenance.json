@@ -1,0 +1,19 @@
+{
+  "run": "pi5rc-v18 at 0d5c7b243c5153d3f2d7f6b8ac22262f363c14f3: mean fitting seconds per unit of E12 (full-v22) and E14 (full-v23)",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "3d27287b782d966ecd19ddc2f5f07ce85699eae7a145f4aff3296c196e94073f"
+  },
+  "inputs": [
+    {
+      "path": "pi5rc/Results/full-v22/e12.json",
+      "sha256": "4945879659fb39f2c1d2b3fc91bb784a8a6cab2c7eb12fd4c390958da09375e6"
+    },
+    {
+      "path": "pi5rc/Results/full-v23/e14.json",
+      "sha256": "36090b6f2b4b5f40cfdf55fd7246096c4149a784c3dd7c30d44e2f019e8b28b2"
+    }
+  ],
+  "figureKind": "plot",
+  "printedWidthFraction": 1.0
+}

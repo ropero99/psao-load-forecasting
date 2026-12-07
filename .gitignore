@@ -1,0 +1,27 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Never version credentials
+.env
+.env.*
+kaggle.json
+
+# Data are downloaded and prepared locally (README, section Data); only the split
+# definitions and the preparation scripts are versioned.
+downloads/
+datasets/ee-ia-consumo-circuitos/
+datasets/*/extracted/
+datasets/*/raw/
+datasets/*/analysis/*.out.json
+
+# Run caches written by the runners
+pi5rc/Results/**/checkpoints/
+**/fitcache/
+pi5rc/Results/figures/*.png

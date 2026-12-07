@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "stage": "full",
+  "protocol": "experiments/experiments-experimental-protocol-for-a-physics-informed-5r1c-load-model-v23.md",
+  "generated_at": "2026-11-26T13:08:04Z",
+  "summary": "Full-stage discussion of protocol v23: E0-E8 from the declared v17 campus run, E9 and E11 from the v18 run, E13 from the v21 run, E10 and E12 from the v22 re-run, which reproduces the v18 and v21 records and adds the declared block-bootstrap interval to the non-inferiority rows, and E14 from the v23 run. The open-loop physics is not competitive on the campus (pooled NRMSE 80.21 against 19.66 for LightGBM at one step); H1, H3a and H3b fail, E3 and E8 are inconclusive, E6 is capped at partial support and the bounded correction holds only in group S (H5 partially supported under the post-hoc group rule of v22). The positive results come from the v18 and v21 layers, confirmed blind at level T on toy worlds of the same model family: the reading rule reads every always-conditioned world and abstains in every scheduled and weather-independent one (H6); the assimilated forecast is non-inferior to the strongest black box and beats its own base (H7a, H7b); and it is non-inferior to a maximum-likelihood Kalman grey-box in both modes (one-step 10.67 against 10.60, day-ahead 16.87 against 17.50; H9), at about an eighth of its fitting time. On the campus, not blind, H7a, H7b and H9 also hold. On the public heat-pump houses the black boxes and the Kalman grey-box are better; the excess concentrates in near-zero heat-pump hours in three of four cases and a change-point energy signature narrows it in two (H10, exploratory). The reading rule withholds the time constant on every real case, where the Kalman likelihood still returns narrow intervals. Against three stronger comparators (E14, H11 of r21), the observer is non-inferior at level T, blind, to a Kalman grey-box with daily and weekly disturbance and to a SARIMAX regression in both modes, but not to a LightGBM tuned by 50 Optuna trials (5.33 against 11.34 one-step): H11 is partially supported and no parity with a tuned black box is claimed; levels P and C, not blind, support it for no comparator.",
+  "discussion_type": [
+    "comparative",
+    "ablation",
+    "failure-analysis",
+    "sensitivity",
+    "interpretability",
+    "generalization",
+    "cost"
+  ],
+  "metrics": [
+    {
+      "name": "NRMSE",
+      "role": "primary",
+      "why": "Declared primary measure of E1, E2, E3, E7 and E10: one hundred times RMSE over the mean measured energy of the evaluation block; H7a is stated in this unit.",
+      "source": "Results/full-v17/e1.json"
+    },
+    {
+      "name": "MAE and RMSE (kWh)",
+      "role": "secondary",
+      "why": "Declared secondary measures of E0, E1 and E7, read in the unit the operator meters; they enter no verdict.",
+      "source": "Results/full-v17/e1.json"
+    },
+    {
+      "name": "Band-energy error",
+      "role": "primary",
+      "why": "Declared primary measure of E6 (H4a): absolute log-ratio of predicted to measured band power over the measured bands.",
+      "source": "Results/full-v17/e6.json"
+    },
+    {
+      "name": "Relative change of tau",
+      "role": "primary",
+      "why": "Declared primary measure of E4 (movement in per cent) and E8 (relative change against a 10 per cent tolerance).",
+      "source": "Results/full-v17/e8.json"
+    },
+    {
+      "name": "Reading and abstention proportions with Clopper-Pearson intervals",
+      "role": "primary",
+      "why": "Declared primary measure of E9 (H6): H6 is a claim about when the time constant is read.",
+      "source": "Results/full-v18/e9.json"
+    },
+    {
+      "name": "Covariance share of each forecast part",
+      "role": "secondary",
+      "why": "Declared measure of the exploratory E11 (H8); described, not tested.",
+      "source": "Results/full-v18/e11.json"
+    },
+    {
+      "name": "Fitting time per unit (s)",
+      "role": "secondary",
+      "why": "Declared secondary measure of E12: the claim of the assimilated arm is that it is the simpler observer, so its fitting time is read beside the Kalman grey-box fit.",
+      "source": "Results/full-v22/e12.json"
+    },
+    {
+      "name": "Lag-1 autocorrelation and Newey-West p of the loss differential",
+      "role": "secondary",
+      "why": "Declared sensitivity of E14 (v23), reported beside each decision, never deciding; also computed for the E10 and E12 rows from the checkpointed forecasts of the v22 re-run.",
+      "source": "Results/full-v23/e14.json"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "experiment": "E0",
+      "statement": "Hypothesis E0.a (the gate G0): on the validation block the profile plus temperature gains at least 1 percentage point of one-step NRMSE over the profile alone, in each of the groups S and L.",
+      "metric": "one-step NRMSE on the validation block (difference in percentage points)",
+      "test": "none declared: the gate is read on the NRMSE difference against the threshold (no significance test, no Holm family)",
+      "criterion": "for a group, the NRMSE of the profile alone minus the NRMSE of the profile plus the temperature term, both fitted on the training block and read on the validation block, is at least 1 percentage point of NRMSE (absolute); the gate is passed in that group when it is.",
+      "observed": "S: profile 35.05 vs profile plus temperature 34.49, difference 0.56 pp, gate failed; L: 23.92 vs 22.62, difference 1.30 pp, gate passed. Descriptive: A 1.03 pp, C -6.89 pp. Physics seed sensitivity: largest relative spread 1.50 over three seeds (above the 1 per cent threshold: True), so the physics fits were computed per draw (source: Results/full-v17/e0.json, gate, groups, physics_seed_sensitivity).",
+      "evidence": [
+        "Results/full-v17/e0.json"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "E0 is the gate G0, not a hypothesis of the proposal, and the protocol declares no significance test for it, so the discussion enum cannot carry a decided verdict; 'inconclusive' here stands for the gate outcome, which is split. Criterion: 'the gate is passed in that group when it is' at least 1 percentage point. The gate passes in L (1.30 pp) and fails in S (0.56 pp). As declared, H1 and H3a are reported not evaluable in S and the physical reading of tau and rho_c is withdrawn there; E1 and E2 are still run and reported."
+    },
+    {
+      "id": "H2",
+      "experiment": "E1",
+      "statement": "Hypothesis E1.a (the proposal's H1): at a one-hour horizon the physics-solved model attains a lower normalised error than a tuned LightGBM, a DLinear forecaster, persistence, the simple data-only MLP and the two internal reference arms on the same origins.",
+      "metric": "one-step NRMSE (per cent of the mean measured energy), per regime; MAE and RMSE secondary",
+      "test": "Diebold-Mariano with the Harvey-Leybourne-Newbold correction, Holm within each regime family, block-bootstrap interval of the mean loss differential",
+      "criterion": "Success criterion, declared before running: the adjusted Diebold-Mariano statistic favours the physics arm and the confidence interval of the mean loss differential lies entirely below zero.",
+      "observed": "Pooled NRMSE (level C, alternative schedule): physics 80.21, lightgbm 19.66, dlinear 19.89, mlp_data_only_simple 24.19, persistence 22.05, profile_cubic 44.09, seasonal_naive_168 46.76. Regime NRMSE of the physics arm: scheduled 83.63, always-conditioned 63.56. Scheduled regime (physics minus comparator, positive favours the comparator): vs persistence: statistic 2.06, adjusted p 0.14, interval [39.0, 193.0]; vs lightgbm: statistic 3.85, adjusted p 0.0021, interval [144.3, 293.3]; vs dlinear: statistic 3.40, adjusted p 0.007, interval [119.8, 262.0]; vs mlp_data_only_simple: statistic 3.13, adjusted p 0.012, interval [102.2, 247.1]; vs profile_cubic: statistic -0.79, adjusted p 0.43, interval [-86.8, -3.3]; vs seasonal_naive_168: statistic -1.66, adjusted p 0.21, interval [-289.8, -79.6]. Always-conditioned regime: every adjusted p below 1.6e-05 with positive mean differentials (the comparators are better). Record verdict h1: scheduled 'not supported', always_conditioned 'not evaluable' (source: Results/full-v17/e1.json, scores, regime_significance, h1).",
+      "evidence": [
+        "Results/full-v17/e1.json",
+        "significance:E1.a one-step scheduled: physics vs lightgbm",
+        "significance:E1.a one-step scheduled: physics vs mlp_data_only_simple",
+        "significance:E1.a one-step scheduled: physics vs profile_cubic",
+        "significance:E1.a one-step always_conditioned: physics vs lightgbm"
+      ],
+      "verdict": "not_supported",
+      "rationale": "The record's declared verdict is 'not supported' in the scheduled regime and 'not evaluable' in the always-conditioned regime (gate G0 failed in S, so the pooled S and L regime cannot carry the physical reading). Criterion quoted: 'Success criterion, declared before running: the adjusted Diebold-Mariano statistic favours the physics arm and the confidence interval of the mean loss differential lies entirely below zero.' No scheduled contrast meets both parts: against the black boxes the statistics favour the comparator or are not significant after Holm, and where an interval lies below zero (for example against the reference arms) the Holm-adjusted test does not favour the physics arm at 0.05. In the always-conditioned regime the comparators are significantly better. Read with the other horizon, the criterion holds at neither horizon, so the partial category of the matrix does not apply."
+    },
+    {
+      "id": "H3",
+      "experiment": "E2",
+      "statement": "Hypothesis E2.a (the proposal's H1 at the day-ahead horizon): at a twenty-four-hour horizon, from a context window of 168 hours, the physics-solved model attains a lower NRMSE than the same four black-box arms (persistence, LightGBM, DLinear and the simple data-only MLP declared in (Exp. E1)) and the two internal reference arms of (Exp. E1) under identical rolling origins.",
+      "metric": "day-ahead NRMSE (per cent of the mean measured energy), per regime; MAE and RMSE secondary",
+      "test": "Diebold-Mariano with the Harvey-Leybourne-Newbold correction, Holm within each regime family, block-bootstrap interval of the mean loss differential",
+      "criterion": "Success criterion: the adjusted statistic favours the physics arm and the interval of the mean loss differential stays below zero.",
+      "observed": "Pooled NRMSE (level C, alternative schedule): physics 80.21, lightgbm 33.41, dlinear 34.74, mlp_data_only_simple 36.59, persistence 44.85, profile_cubic 44.09, seasonal_naive_168 46.76. Regime NRMSE of the physics arm: scheduled 83.63, always-conditioned 63.56. Scheduled regime (physics minus comparator, positive favours the comparator): vs persistence: statistic -2.68, adjusted p 0.06, interval [-488.9, -287.0]; vs lightgbm: statistic 0.53, adjusted p 1, interval [-65.6, 44.2]; vs dlinear: statistic -0.02, adjusted p 1, interval [-102.8, 30.9]; vs mlp_data_only_simple: statistic -1.07, adjusted p 1, interval [-227.1, -27.1]; vs profile_cubic: statistic -0.79, adjusted p 1, interval [-86.8, -3.3]; vs seasonal_naive_168: statistic -1.66, adjusted p 0.51, interval [-289.8, -79.6]. Always-conditioned regime: every adjusted p below 1.6e-05 with positive mean differentials (the comparators are better). Record verdict h1: scheduled 'not supported', always_conditioned 'not evaluable' (source: Results/full-v17/e2.json, scores, regime_significance, h1).",
+      "evidence": [
+        "Results/full-v17/e2.json",
+        "significance:E2.a day-ahead scheduled: physics vs lightgbm",
+        "significance:E2.a day-ahead scheduled: physics vs mlp_data_only_simple",
+        "significance:E2.a day-ahead scheduled: physics vs profile_cubic",
+        "significance:E2.a day-ahead always_conditioned: physics vs lightgbm"
+      ],
+      "verdict": "not_supported",
+      "rationale": "The record's declared verdict is 'not supported' in the scheduled regime and 'not evaluable' in the always-conditioned regime (gate G0 failed in S, so the pooled S and L regime cannot carry the physical reading). Criterion quoted: 'Success criterion: the adjusted statistic favours the physics arm and the interval of the mean loss differential stays below zero.' No scheduled contrast meets both parts: against the black boxes the statistics favour the comparator or are not significant after Holm, and where an interval lies below zero (for example against the reference arms) the Holm-adjusted test does not favour the physics arm at 0.05. In the always-conditioned regime the comparators are significantly better. Read with the other horizon, the criterion holds at neither horizon, so the partial category of the matrix does not apply."
+    },
+    {
+      "id": "H4",
+      "experiment": "E3",
+      "statement": "Hypothesis E3.a: removing the structural solve costs accuracy. E3.c: the four-group structure has a lower error than the aggregate, which is the evidence that grouping by operated zone is the right unit. E3.d: using one damping costs forecast accuracy; the two modes differ only in the floating hours, where both arms forecast the same by construction, so the claim is read over all hours of the test windows.",
+      "metric": "NRMSE on the E1 origins; E3.b error cost of the prior in percentage points (diagnostic)",
+      "test": "Diebold-Mariano on paired loss differentials, Holm over three (E3.a, E3.c, E3.d), bootstrap over blocks of seven origins",
+      "criterion": "Success criterion: each hypothesis meets its own declared criterion under its own test. E3.b is a diagnostic and is reported outside this criterion.",
+      "observed": "NRMSE: full 80.21, free head 42.19, no prior 47.23, aggregate 57.65, full scheduled 83.63, single damping scheduled 83.63. E3.a statistic 5.12, adjusted p 1.1e-05 (differential positive: the free head is better); E3.c statistic -7.34, adjusted p 7.5e-09 (favours four groups); E3.d statistic -2.74, adjusted p 0.0087. Identifiability: the full arm of group C leaves h_w at its bound in every draw (bad fraction 1.0). Aggregate level: aggregate 1.42 and four groups 1.21 times the measured test mean. E3.b: error cost of the prior 32.98 pp against a tolerance of 2 pp (acceptable: False). Record verdicts: E3.a 'inconclusive', E3.c 'inconclusive', E3.d 'inconclusive' (source: Results/full-v17/e3.json).",
+      "evidence": [
+        "Results/full-v17/e3.json",
+        "significance:E3.a pooled",
+        "significance:E3.c pooled",
+        "significance:E3.d pooled",
+        "significance:E3.b diagnostic: with prior vs without prior"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "The record states 'inconclusive' for E3.a, E3.c and E3.d. The matrix declares 'inconclusive when the arm cannot be identified', and the full arm is unidentifiable in group C (h_w at its bound in all fits); for E3.d the matrix also declares inconclusive when the interval spans zero, which the record flags (e3d_spanning_inconclusive). The contrasts are reported as recorded: the E3.c test favours four groups over the aggregate, but the aggregate arm is fitted with a retention near one and no cap, an artefact that inflated the same advantage at level T, so it is not claimed. The prior diagnostic exceeds its 2 pp tolerance."
+    },
+    {
+      "id": "H5",
+      "experiment": "E4",
+      "statement": "Hypothesis E4.a: re-identification with the scheduled edges moved by plus and by minus thirty minutes moves the time constant $\\tau = C_m / K_c$, the retention factors $\\rho_c$ and $\\rho_f$ of (Ec. 8), the conditioned and the floating damping, and the mass capacitance $C_m$, given the declared coefficient of performance, by less than the declared tolerance of 5 per cent of the nominal value. E4.b: the hourly residual shows no structure aligned with $o_k$, that is, its autocorrelation interval at the schedule period and at the first harmonic contains zero. E4.c: in each scheduled group the median consumption in the hours with $o_k = 0$ does not exceed 10 per cent of the median consumption in the weekday class hours; it is evaluated on the training and validation blocks and reported with its interval.",
+      "metric": "relative movement of tau, rho_c, rho_f, C_m and the dampings (per cent); residual autocorrelation at 24 h and 12 h; off-schedule to class-hours median ratio",
+      "test": "range over four fits against 5 per cent (E4.a); bootstrap over residual days (E4.b); bootstrap interval over days (E4.c); positive control E4.pc",
+      "criterion": "Success criterion: in each scheduled group every read quantity has its range over the four fits inside the tolerance, the residual autocorrelation interval contains zero, the median criterion of E4.c holds, and E4.pc detects the shifted schedule; E4.eta is exploratory and is not part of this criterion.",
+      "observed": "Alternative schedule. E4.a holds: False (A False, C False); in A, C_m moves 231.7 per cent at +30 min and K_c -91.5 per cent at -30 min, rho_c 26.3 per cent at -30 min. E4.b holds: False; ACF at 24 h: A 0.276 [0.168, 0.303], C 0.585 [0.402, 0.570]; at 12 h C 0.304 [0.140, 0.366]. E4.c holds: True (A 0.0059, C term 0.0142, C non-term 0.0113; limit 0.1; C before the first term 0.514, outside the verdict). E4.pc detects: True (shift 360 min). Record verdict: 'not supported' on the alternative schedule and 'not supported' on the nominal schedule; failed fits 0 (source: Results/full-v17/e4.json).",
+      "evidence": [
+        "Results/full-v17/e4.json",
+        "significance:E4.b alternative schedule group A: residual ACF at 24 h",
+        "significance:E4.b alternative schedule group C: residual ACF at 24 h",
+        "significance:E4.b alternative schedule group C: residual ACF at 12 h",
+        "significance:E4.b nominal schedule group A: residual ACF at 24 h",
+        "significance:E4.b nominal schedule group C: residual ACF at 24 h"
+      ],
+      "verdict": "not_supported",
+      "rationale": "The record's declared verdict is 'not supported' for both schedules. The matrix declares 'not supported when a read quantity moves beyond tolerance or the residual shows structure, which invalidates the physical reading rather than the forecast'. Both happen: every read quantity moves beyond 5 per cent in A and C, and the bootstrap interval of the residual autocorrelation at 24 h excludes zero in both groups. E4.c holds and the positive control detects the six-hour shift, so the falsifier works. The physical reading of the identified quantities in groups A and C is withdrawn; H1 and H5 are not affected."
+    },
+    {
+      "id": "H6",
+      "experiment": "E6",
+      "statement": "Hypothesis E6.a (the proposal's H4a): with $\\eta > 0$ the band error, averaged over the measured bands and the groups, is lower than with $\\eta = 0$. E6.b: the hourly NRMSE does not grow by more than two percentage points at levels P and C, and by more than one percentage point at level T, as the criterion of level T declares; no number is changed.",
+      "metric": "band-energy error averaged over measured bands and groups (primary); hourly NRMSE (secondary, for E6.b)",
+      "test": "paired block bootstrap over 168 h blocks (E6.a); Diebold-Mariano non-inferiority against 2 pp (E6.b); Holm over the two",
+      "criterion": "Success criterion: each hypothesis meets its own declared criterion under its own test.",
+      "observed": "Band error: eta selected 0.618 vs eta zero 0.880; difference -0.263, interval [-0.445, -0.022], adjusted p 0.018. NRMSE: 42.22 vs 80.21; E6.b difference -37.99 pp, statistic -5.26, adjusted p 3.5e-06, holds True. Selected eta: A none (eta = 0 in every draw), C 0.1, S 0.1, L 0.1 or 1. Record verdict: 'partially supported' (source: Results/full-v17/e6.json).",
+      "evidence": [
+        "Results/full-v17/e6.json",
+        "significance:E6.a band error: eta selected vs eta zero",
+        "significance:E6.b hourly NRMSE non-inferiority: eta selected vs eta zero"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The record's declared verdict is 'partially supported', the ceiling the matrix fixes by design: 'Partially supported when the bootstrap interval of the difference lies entirely below zero and E6.b holds'; 'A fuller verdict is not available by design, whatever the interval.' Both conditions are met at level C. The hourly NRMSE of the eta arm is also much lower than that of eta zero; that difference enters only E6.b and is not claimed as a forecast gain of the spectral term."
+    },
+    {
+      "id": "H7",
+      "experiment": "E7",
+      "statement": "Hypothesis E7.a: the hybrid lowers the test NRMSE of the physics alone by more than 1 percentage point. E7.b: the hybrid has a lower error than the same-size network without physics.",
+      "metric": "test NRMSE per group; gain of the hybrid over the physics in percentage points",
+      "test": "unconditional Giacomini-White for E7.a (Diebold-Mariano descriptive beside it); Diebold-Mariano with HLN for E7.b; Holm within each group",
+      "criterion": "Success criterion: each hypothesis meets its own declared criterion under its own test.",
+      "observed": "Per-group verdicts of the record: S 'supported', C 'not supported', A 'inconclusive', L 'inconclusive'. Gains over the physics: S 2.99 pp, C 0.87 pp, A 0.00 pp and L 0.00 pp (validation gate kept fraction: S 1.0, C 0.4, A 0.0, L 0.0). S: E7.a GW adjusted p 4.4e-06; E7.b mean differential -6.49, interval [-8.94, -2.47], adjusted p 7.9e-05. C: E7.a GW adjusted p 0.046 with a gain below the 1 pp threshold. L: hybrid 52.61 vs same-size network without physics 25.73. Pooled (v08 rule, not the declared reading): gain 0.09 pp, hybrid 80.12 vs network without physics 44.38, verdict_pooled_v08 'not supported', descriptive under v22 (source: Results/full-v17/e7.json).",
+      "evidence": [
+        "Results/full-v17/e7.json",
+        "significance:E7.a group S",
+        "significance:E7.b group S",
+        "significance:E7.a group C",
+        "significance:E7.b group C",
+        "significance:E7.b group L",
+        "significance:E7.a pooled",
+        "significance:E7.b pooled"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The protocol states the E7 verdict per group: \"In each group: supported when E7.a and E7.b hold; partially supported when E7.a holds and E7.b does not; not supported when E7.a does not hold, that is, when the correction is not lower than the physics alone; inconclusive when the validation gate discards the correction in that group\". The record gives group S supported, group C not supported, and groups A and L inconclusive (the gate discarded the correction). Revision v22 adds a hypothesis-level rule, declared after the run and therefore post hoc: supported when every group whose gate keeps the correction is supported, not supported when no group is supported, inconclusive when the gate discards it in every group, and partially supported otherwise. The gate keeps the correction in S and C; S is supported and C is not, so H5 is partially supported. The pooled v08 reading (not supported) is reported beside it and enters no verdict."
+    },
+    {
+      "id": "H8",
+      "experiment": "E8",
+      "statement": "Hypothesis E8.a: under each prior variant the relative change of $\\tau$ against the nominal arm is below the tolerance. Hypothesis E8.b: under each training sub-window the relative change of $\\tau$ against the nominal arm is below the tolerance.",
+      "metric": "relative change of tau against the nominal arm (tolerance 0.10)",
+      "test": "none declared: bound on a movement read against the tolerance (no significance test, no Holm family)",
+      "criterion": "in a group, every prior variant and every training sub-window has a relative change of $\\tau$ inside the tolerance of 10 per cent.",
+      "observed": "S (gate G0 False): central_80 1.104, first_80 0.096, last_80 1.105, shares_flat 0.013, tau_2.5h 0.452, tau_9h 0.618. L (gate G0 True; unidentifiable fit tau_2.5h, C_m at its bound): central_80 0.194, first_80 0.231, last_80 0.449, shares_flat 2.401, tau_2.5h 0.194, tau_9h 0.760. Record verdict: 'inconclusive' (S 'inconclusive', L 'inconclusive') (source: Results/full-v17/e8.json).",
+      "evidence": [
+        "Results/full-v17/e8.json"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "The record states 'inconclusive'. The matrix declares 'inconclusive when the gate G0 failed for a group or when a fit failed, a fit failing under the identifiability rule of (Exp. E3)': G0 failed in S and the tau_2.5h fit in L leaves C_m at its bound. Reported beside the verdict, not instead of it: no L variant is within the 10 per cent tolerance, and in S only two of six are."
+    },
+    {
+      "id": "H9",
+      "experiment": "E9",
+      "statement": "H6 (pillar 3, frequency reading: the time constant is read only where the record carries it). The reading rule of (Ec. 29) reads the time constant of (Ec. 27) only in groups whose coherence of (Ec. 28) exceeds both the phase-randomized null and the linearity threshold and whose profile interval is bounded and spans at most a factor of four.",
+      "metric": "reading and abstention proportions at level T (primary); coverage of the true time constant among read worlds (secondary)",
+      "test": "exact 95 per cent Clopper-Pearson interval of a binomial proportion over the seeded worlds of each kind",
+      "criterion": "at level T, E9.a: the lower end of the 95 per cent Clopper-Pearson interval of the proportion of always-conditioned worlds the rule reads is at least 0.75; E9.b: the lower end of the 95 per cent Clopper-Pearson interval of the proportion of scheduled worlds and, separately, of weather-independent worlds in which the rule abstains is at least 0.75; E9.c: among the always-conditioned worlds the rule reads, the proportion whose profile interval contains the true time constant is at least 0.75, reported with its Clopper-Pearson interval. At levels P and C the rule is applied as declared and its decisions are reported; they carry no threshold.",
+      "observed": "Level T (blind, seeds 93000-93023): always-conditioned read 24/24, interval [0.858, 1.000]; scheduled abstained 24/24, lower 0.858; weather-independent abstained 24/24, lower 0.858; coverage among read 19/24 = 0.792, interval [0.578, 0.929]; median absolute log error of tau among read 0.066. Level P (no threshold): N2 0.43 vs threshold 0.45 (withheld); O5 0.48 vs threshold 0.46 (withheld); Y1 heating 0.46 vs threshold 0.45 (withheld); Y1 cooling 0.35 vs threshold 0.45 (withheld); Y2 heating 0.48 vs threshold 0.45 (withheld); Y2 cooling 0.60 vs threshold 0.45 (withheld). Level C (no threshold): S (read) 0.12 vs 0.45 (withheld); L (read) 0.16 vs 0.45 (withheld); A (diagnostic) 0.07 vs 0.45 (withheld); C (diagnostic) 0.07 vs 0.45 (withheld). Record verdict at level T: 'supported' (source: Results/full-v18/e9.json).",
+      "evidence": [
+        "Results/full-v18/e9.json",
+        "significance:E9.a level T: reading rate, always-conditioned worlds",
+        "significance:E9.b level T: abstention rate, scheduled worlds",
+        "significance:E9.b level T: abstention rate, weather-independent worlds",
+        "significance:E9.c level T: coverage of the true time constant among read worlds",
+        "Results/qualitative/e9_toy_reading_map.pdf",
+        "Results/qualitative/e9_band_coherence_map.pdf"
+      ],
+      "verdict": "supported",
+      "rationale": "The record's level-T verdict is 'supported'. The matrix: 'H6 is supported when E9.a, E9.b (both kinds) and E9.c meet their criteria'. The Clopper-Pearson lower ends are 0.858 for reading and for both abstention kinds, against 0.75, and the coverage proportion is 0.79 (the criterion is on the proportion, reported with its interval, whose lower end is 0.58). Levels P and C carry no verdict: the rule withholds the time constant in every public case and every campus group, consistent with the v17 identification failures but not a test."
+    },
+    {
+      "id": "H10",
+      "experiment": "E10",
+      "statement": "H7 (pillar 2, thermal: the assimilated state closes the open-loop gap). H7a: with the physics-structured base frozen, the assimilated forecast of (Ec. 30) is non-inferior to the strongest declared black-box baseline within a margin of one percentage point of NRMSE, pooled over the groups and in the always-conditioned regime, at the one-step and the day-ahead horizons, judged by a one-sided test declared in the protocol. H7b: the same base without the assimilated correction forecasts worse than the assimilated forecast at both horizons.",
+      "metric": "pooled NRMSE (per cent of the mean measured energy of the evaluated hours); per-regime NRMSE secondary",
+      "test": "upper one-sided Diebold-Mariano (HLN) against a 1 pp NRMSE margin, Holm-adjusted (E10.a); the win rule of E1/E2 with Holm and moving-block interval (E10.b)",
+      "criterion": "E10.a (H7a): at a level, for both modes, the Holm-adjusted p-value of the upper one-sided test of the null that the NRMSE of the assimilated forecast exceeds that of the strongest black box by one percentage point or more is below 0.05, pooled over the groups and in the always-conditioned regime; E10.b (H7b): at a level, for both modes, the assimilated forecast meets the declared win rule of (Exp. E1) and (Exp. E2) against the same base without assimilation, pooled (Holm-adjusted p below 0.05, statistic favouring the assimilated forecast, moving-block interval below zero). The campus test block was examined before this revision, so its contrasts are reported as evidence that is not blind, and the confirmatory verdict of H7a and H7b rests on level T.",
+      "observed": "Level T (blind): one_step: assimilated 10.70, strongest black box mlp_data_only_simple 18.42, base without assimilation 17.47; day_ahead: assimilated 16.22, strongest black box lightgbm 28.24, base without assimilation 17.47. E10.a Holm p: one-step pooled 1.2e-15, always-conditioned 2.5e-35; day-ahead pooled 1.5e-11, always-conditioned 1.5e-23. E10.b Holm p: one-step 6.6e-19, day-ahead 2e-06. Record verdict T: H7a 'supported', H7b 'supported'. Level P (not blind): one_step: assimilated 69.30, strongest black box lightgbm 56.53, base without assimilation 156.77; day_ahead: assimilated 107.92, strongest black box lightgbm 87.14, base without assimilation 156.77; every confirmatory E10.a Holm p is 1.0; verdict H7a 'not supported', H7b 'supported'. Level C (not blind): one_step: assimilated 19.59, strongest black box lightgbm 19.66, base without assimilation 39.51; day_ahead: assimilated 31.43, strongest black box lightgbm 33.41, base without assimilation 39.51; E10.a Holm p one-step pooled 0.021, day-ahead pooled 8.7e-05; verdict H7a 'supported', H7b 'supported' (source: Results/full-v22/e10.json, levels.*.nrmse, e10a, e10b, verdict). Block-bootstrap intervals of the mean loss differential (v22 re-run; descriptive, the decision is the DM test): level T one-step pooled -124.1 [-138.0, -114.5] against a margin of 20.87, day-ahead pooled -294.7 [-352.1, -266.0] against 31.70; level C one-step pooled -5.27 [-73.73, 41.07] against 70.98, day-ahead pooled -226.1 [-374.1, -134.7] against 119.4; level P, every confirmatory interval has its upper end above the margin (source: Results/full-v22/e10.json, levels.*.e10a.*.interval).",
+      "evidence": [
+        "Results/full-v22/e10.json",
+        "significance:E10.a level T one_step pooled: assimilated vs mlp_data_only_simple (non-inferiority)",
+        "significance:E10.a level T one_step always_conditioned: assimilated vs mlp_data_only_simple (non-inferiority)",
+        "significance:E10.a level T day_ahead pooled: assimilated vs lightgbm (non-inferiority)",
+        "significance:E10.a level T day_ahead always_conditioned: assimilated vs lightgbm (non-inferiority)",
+        "significance:E10.b level T one_step pooled: assimilated vs base without assimilation",
+        "significance:E10.b level T day_ahead pooled: assimilated vs base without assimilation",
+        "significance:E10.a level P one_step Y1: assimilated vs lightgbm (non-inferiority)",
+        "significance:E10.a level C one_step pooled: assimilated vs lightgbm (non-inferiority)"
+      ],
+      "verdict": "supported",
+      "rationale": "The record's confirmatory verdict, resting on level T as the criterion declares, is H7a 'supported' and H7b 'supported': at level T both modes meet E10.a pooled and in the always-conditioned regime (Holm p far below 0.05) and E10.b pooled. One entry carries both H7a and H7b because the scaffold maps one hypothesis per experiment. Reported beside the verdict, as the matrix requires: at level P H7a is not supported (the assimilated forecast is worse than LightGBM in every confirmatory case) while H7b is supported; at level C both are supported but the campus test block is not blind. Level T favours the assimilated arm, whose base shares the single-capacitance family of the toy worlds."
+    },
+    {
+      "id": "H11",
+      "experiment": "E11",
+      "statement": "H8 (pillars 2 and 3, interpretability; exploratory). In the decomposition of (Ec. 31), the share of the forecast variation carried by the weather terms is larger in the always-conditioned groups than in the scheduled groups, and the thermal memory carries the change of level between the training and the test periods rather than the variation within the test period.",
+      "metric": "covariance share of each part of the forecast; level shift supplied by the memory beside the measured one",
+      "test": "none: exploratory, no test",
+      "criterion": "none; the experiment is exploratory and carries no verdict. At level T the planted kinds give an expected direction (a larger weather share in the always-conditioned worlds than in the scheduled ones), which is reported, not tested.",
+      "observed": "One-step covariance shares and level shifts: T always: calendar 0.07, weather 0.79, memory 0.130, correction 0.01; level shift measured -0.178, supplied by the memory -0.048; T scheduled: calendar 0.90, weather 0.08, memory 0.007, correction 0.01; level shift measured -0.097, supplied by the memory -0.037; C S: calendar 0.13, weather 0.24, memory -0.002, correction 0.63; level shift measured 1.326, supplied by the memory 0.714; C L: calendar 0.14, weather 0.47, memory 0.002, correction 0.38; level shift measured 7.171, supplied by the memory 7.083; C A: calendar 0.74, weather 0.04, memory 0.001, correction 0.21; level shift measured -0.038, supplied by the memory -1.164; C C: calendar 0.73, weather 0.06, memory -0.001, correction 0.21; level shift measured -0.561, supplied by the memory 4.489. Level T expected direction observed: one-step weather share always 0.924 vs scheduled 0.091; day-ahead 0.928 vs 0.089 (tested: False). Record: exploratory True, verdict None (source: Results/full-v18/e11.json, table, levels.T.expected_direction).",
+      "evidence": [
+        "Results/full-v18/e11.json",
+        "Results/qualitative/e11_covariance_shares.pdf",
+        "Results/qualitative/e11_level_shift.pdf"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "The protocol declares 'H8 is exploratory: the outcomes are described and no verdict category applies', and the record's verdict is null. 'inconclusive' is the schema's non-claiming value and asserts nothing. Described, not tested: the weather share is larger in the always-conditioned kinds and groups than in the scheduled ones at levels T and C; the memory supplies most of the measured level shift in L, part of it in S, and a shift of the wrong sign or size in A and C, while its covariance share is near zero at level C. No change of level is attributed causally to the memory (A12)."
+    },
+    {
+      "id": "H12",
+      "experiment": "E12",
+      "statement": "H9 (pillar 2, thermal: the frozen observer matches the closest grey-box family). The assimilated forecast of (Ec. 31) is non-inferior to the Kalman grey-box forecast of (Ec. 32) within the margin of H7a, pooled over the groups, at the one-step and the day-ahead horizons, judged by the one-sided test of H7a. The time constant $\\tilde{\\tau}^{(z)}$ that maximizes the likelihood of (Ec. 32) is reported beside the reading rule of (Ec. 29): where the rule withdraws a group, the likelihood estimate carries no physical reading either, whatever its value. If H9 fails, joint state estimation is the better observer, and the assimilated arm is reported as the simpler, explained alternative at its measured cost.",
+      "metric": "pooled NRMSE (per cent of the mean measured energy of the evaluated hours); fitting time per unit secondary",
+      "test": "upper one-sided Diebold-Mariano (HLN) against a 1 pp NRMSE margin, Holm over the two modes (E12.a)",
+      "criterion": "E12.a (H9): at a level, for both modes, the Holm-adjusted p-value of the upper one-sided test of the null that the NRMSE of the assimilated forecast exceeds that of the Kalman grey-box by one percentage point or more is below 0.05, pooled over the groups, with the margin in loss units of (Exp. E10) computed from the comparator's NRMSE and the Holm family formed by the two modes of the level. The campus and the public test origins were examined before this revision, so their contrasts are reported as evidence that is not blind, and the confirmatory verdict of H9 rests on level T.",
+      "observed": "Level T (blind): one_step: assimilated 10.67, Kalman grey-box 10.60; day_ahead: assimilated 16.87, Kalman grey-box 17.50. E12.a: one_step pooled Holm p 9.5e-24 non-inferior True; day_ahead pooled Holm p 4.2e-09 non-inferior True. Level C (not blind): one_step: assimilated 19.59, Kalman grey-box 18.95; day_ahead: assimilated 31.43, Kalman grey-box 32.00. E12.a: one_step pooled Holm p 0.037 non-inferior True; day_ahead pooled Holm p 0.0023 non-inferior True. Level P (not blind): one_step: assimilated 69.30, Kalman grey-box 66.80; day_ahead: assimilated 107.92, Kalman grey-box 101.14. E12.a: one_step Y1 Holm p 1 non-inferior False; one_step Y2 Holm p 0.14 non-inferior False; one_step N2 Holm p 1 non-inferior False; day_ahead Y1 Holm p 1 non-inferior False; day_ahead Y2 Holm p 1 non-inferior False; day_ahead N2 Holm p 1 non-inferior False. Fitting time per unit at level T, mean over units (wall clock of the v22 re-run): assimilated 3.9 s, Kalman grey-box fit 31.5 s plus its profile of 214.9 s (source: Results/full-v22/e12.json, levels.T.fitting_seconds_per_group). Five units were refitted from the best profile point under the v21 rule, reported with both time constants (four-start fit to refit): campus L 985.6 h to 3.93 h, campus S 106.3 h to 5.78 h, public N2 4.3 h to 3.98 h, public O5 22.6 h to 3.71 h, toy scheduled-93207 94.0 h to 83.2 h; the O5 refit reaches a degenerate likelihood with variances at their bounds, and O5 is descriptive (9 origins). Comparator time constants with narrow profile intervals where the reading rule withdraws: campus L 3.9 h, S 5.8 h; public N2 4.0 h, Y1 3.6 h, O5 3.7 h. Block-bootstrap intervals of the mean loss differential (v22 re-run; descriptive): level T one-step pooled 0.860 [-0.914, 1.850] against a margin of 13.24, day-ahead pooled -13.03 [-20.34, -9.89] against 21.47; level C one-step pooled 43.22 [20.73, 69.73] against 68.47, day-ahead pooled -63.70 [-106.0, 26.98] against 114.4. At level P the one-step Y2 interval [-0.0073, 0.0458] lies below its margin of 0.0595 while the test does not declare non-inferiority (unadjusted p 0.023, Holm p 0.14): the difference is the multiplicity adjustment, and the verdict follows the test (source: Results/full-v22/e12.json, levels.*.e12a.*.interval).",
+      "evidence": [
+        "Results/full-v22/e12.json",
+        "Results/qualitative/e12_comparator_tau_vs_reading.pdf",
+        "significance:E12.a level T one_step pooled: assimilated vs Kalman grey-box (non-inferiority)",
+        "significance:E12.a level T day_ahead pooled: assimilated vs Kalman grey-box (non-inferiority)"
+      ],
+      "verdict": "supported",
+      "rationale": "The record's confirmatory verdict, resting on level T as the criterion declares, is H9 'supported': at level T both modes meet E12.a pooled (Holm p 9.5e-24 one-step, 4.2e-9 day-ahead). The campus also meets it in both modes but is not blind; the public houses fail it in every deciding case, so the observer matches joint state estimation on the toy and the campus, not on the heat-pump houses. The toy worlds share the model family of both arms (A17)."
+    },
+    {
+      "id": "H13",
+      "experiment": "E13",
+      "statement": "H10 (pillar 2, boundary of the linear structure; exploratory). On the public houses, where the assimilated forecast is outside the margin of H7a, the excess squared error over the strongest black box concentrates in the hours of near-zero or switching heat-pump energy and at the outdoor-temperature extremes, and the energy signature of (Ec. 33) reduces it. The public houses were examined before this revision, so H10 is reported and discussed without a confirmatory verdict, as a bound on how far the structure travels (A13).",
+      "metric": "share of the summed squared-error excess by stratum against the share of the hours; NRMSE of the signature probe",
+      "test": "none: exploratory, no test",
+      "criterion": "none; the experiment is exploratory and carries no verdict. The expected direction, stated before the run and not tested, is that the near-zero and switching strata carry a larger share of the excess than of the hours, and that the signature lowers the NRMSE of the assimilated forecast at level P.",
+      "observed": "Y1: near-zero hours 0.39 of the hours, 0.45 (one-step) and 0.51 (day-ahead) of the excess; Y2: near-zero hours 0.44 of the hours, 0.20 (one-step) and 0.41 (day-ahead) of the excess; N2: near-zero hours 0.46 of the hours, 1.89 (one-step) and 2.11 (day-ahead) of the excess; O5: near-zero hours 0.74 of the hours, 1.11 (one-step) and 1.05 (day-ahead) of the excess; Signature NRMSE at level P, pooled: one-step assimilated 69.3, signature 72.9, LightGBM 56.5 (balance 10.0/26.0 C); day-ahead 107.9, 106.8, 87.1 (10.0/17.0 C); per case day-ahead Y2 76.3 to 55.3, O5 372.6 to 259.1, Y1 102.3 to 116.5.; Campus: the signature does not lower the error (pooled one-step 19.6 to 19.7, day-ahead 31.4 to 32.3), as expected for cooling-only groups.",
+      "evidence": [
+        "Results/full-v21/e13.json",
+        "Results/qualitative/e13_excess_shares_public.pdf"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "The protocol declares 'H10 is exploratory: the outcomes are described and no verdict category applies', and the record's verdict is null; 'inconclusive' is the schema's non-claiming value. The expected direction holds for near-zero hours in Y1, N2 and O5 and not in Y2, and the signature narrows the gap in Y2 and O5 only, so the boundary is partly named, not closed."
+    },
+    {
+      "id": "H14",
+      "experiment": "E14",
+      "statement": "H11 (pillar 2, thermal: the frozen observer holds against stronger comparators). The assimilated forecast of (Ec. 31), the physics-structured assimilated observer (PSAO), whose base is a calendar term, a direct outdoor-temperature term and a first-order thermal memory that follows the conditioned branch of the 5R1C balance, fitted on the training block and frozen at forecast time, plus the autoregressive residual of (Ec. 30), is non-inferior to each of three comparators within a margin of one percentage point of NRMSE: the Kalman grey-box with daily and weekly disturbance states of (Ec. 34), fitted by the maximum-likelihood search of the comparator of (Ec. 32); the regression with seasonal ARMA errors of (Ec. 35), on the same regressors as the base, its classical counterpart; and a gradient-boosting black box tuned on the validation block with 168 lagged loads and a recursive multi-step strategy. Each comparison is judged by the upper one-sided Diebold-Mariano test with the Harvey-Leybourne-Newbold correction and Holm adjustment, on the loss differential of each daily origin with the groups summed, and is reported with its block-bootstrap interval; the lag-1 autocorrelation of the differentials and a Newey-West sensitivity of the test are reported beside it. The contribution of the memory term is measured descriptively, by the same observer without it. H11 is confirmatory on toy worlds generated after its rules are fixed; on the public houses and the campus, examined before, it is reported as not blind. An adverse result is reported as it is and changes the scope of the claims.",
+      "metric": "pooled NRMSE (per cent of the mean measured energy of the evaluated hours); fitting time per unit, lag-1 autocorrelation of the loss differential and Newey-West p secondary",
+      "test": "upper one-sided Diebold-Mariano (HLN) against a 1 pp NRMSE margin, Holm over three comparators x two modes (E14.a, E14.b, E14.c); Newey-West sensitivity reported beside the decision",
+      "criterion": "E14.a, E14.b and E14.c (H11): at a level, for a comparator and a mode, the Holm-adjusted p-value of the upper one-sided Diebold-Mariano test with the Harvey-Leybourne-Newbold correction, of the null that the NRMSE of the PSAO exceeds that of the comparator by one percentage point or more, is below 0.05. The unit is the daily origin with the groups summed: the loss differential of an origin is the squared error of the PSAO minus that of the comparator, summed over the hours of the origin and over the groups, with the margin in loss units of (Exp. E10) computed from the comparator's NRMSE, and for E14.c the comparator's squared error is the mean over its 20 draws. The Holm family is formed by the three comparators and the two modes of a level, six contrasts. The campus and the public test origins were examined before this revision, so their contrasts are reported as evidence that is not blind, and the confirmatory verdict of H11 rests on level T.",
+      "observed": "Level T (blind, seeds 93300-93311), pooled NRMSE: one_step: PSAO 11.34, Kalman grey-box with daily and weekly disturbance 11.16, regression with seasonal ARMA errors 11.27, tuned LightGBM 5.33; day_ahead: PSAO 18.01, Kalman 18.32, SARIMAX 18.17, tuned LightGBM 6.28. E14.a: one_step pooled Holm p 1.4e-23 non-inferior True; day_ahead pooled Holm p 8.0e-08 non-inferior True. E14.b: one_step pooled Holm p 2.3e-26 non-inferior True; day_ahead pooled Holm p 5.9e-10 non-inferior True. E14.c: one_step pooled Holm p 1 non-inferior False (mean loss differential 63.16 against a margin of 7.36, interval [54.84, 75.94]); day_ahead pooled Holm p 1 non-inferior False (179.7 against 8.56, interval [153.5, 215.7]). Lag-1 autocorrelation of the level-T differentials -0.31 to 0.37; Newey-West p (raw) 3.1e-20, 7.7e-09, 4.5e-22 and 5.4e-13 for the four contrasts that hold and 1 for both E14.c contrasts, so the sensitivity changes no level-T decision. Fitting time per group at level T (mean): PSAO 2.8 s, Kalman 2193 s, SARIMAX 1361 s, tuned LightGBM 1045 s with its 50 trials (source: Results/full-v23/e14.json, levels.T.fitting_seconds_per_group). Level C (not blind): one_step: PSAO 19.59, Kalman 19.02, SARIMAX 18.96, tuned LightGBM 19.02; day_ahead: PSAO 31.43, Kalman 31.36, SARIMAX 32.12, tuned LightGBM 32.65; no contrast holds (Holm p 0.146 to 0.179 for the six). Level P (not blind): pooled one_step PSAO 69.30 against 60.92, 62.80 and 58.49, day_ahead 107.92 against 89.24, 97.19 and 75.11; Holm p 1 in every deciding case (Y1, Y2, N2) and comparator. No comparator failed to fit at any level. Ablation E14.d (descriptive): at level T one-step pooled the PSAO without memory scores 11.49 against 11.34, mean loss differential 2.12 [1.95, 2.27] (source: Results/full-v23/e14.json, levels.*.nrmse, levels.*.noninferiority, levels.*.ablation).",
+      "evidence": [
+        "Results/full-v23/e14.json",
+        "significance:E14.a level T one_step pooled: assimilated vs Kalman grey-box with daily and weekly disturbance (non-inferiority)",
+        "significance:E14.a level T day_ahead pooled: assimilated vs Kalman grey-box with daily and weekly disturbance (non-inferiority)",
+        "significance:E14.b level T one_step pooled: assimilated vs regression with seasonal ARMA errors (non-inferiority)",
+        "significance:E14.b level T day_ahead pooled: assimilated vs regression with seasonal ARMA errors (non-inferiority)",
+        "significance:E14.c level T one_step pooled: assimilated vs tuned LightGBM (non-inferiority)",
+        "significance:E14.c level T day_ahead pooled: assimilated vs tuned LightGBM (non-inferiority)"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The protocol's hypothesis matrix reads 'H11 is supported when E14.a, E14.b and E14.c all hold at level T in both modes; partially supported when at least one of the six contrasts holds and not all'. At level T, the only blind level, four of the six hold: E14.a and E14.b in both modes, E14.c in neither, which is the record's verdict 'partially supported' (E14.a and E14.b supported, E14.c not supported). As the matrix requires for a comparator that does not hold at level T, the claim is narrowed: the PSAO is non-inferior to the joint state estimator with daily and weekly disturbance and to the classical regression with seasonal ARMA errors on the same regressors, at a few seconds of fitting against minutes to tens of minutes, but it does not reach a gradient-boosting black box tuned on validation data, which halves its NRMSE on the toy worlds (5.33 against 11.34 one-step, 6.28 against 18.01 day-ahead). Levels P and C, not blind, do not support H11 for any comparator. The toy worlds share the model family of the PSAO, so level T favours it (A17)."
+    }
+  ],
+  "novelty": {
+    "claim": "State-space models with Kalman-type assimilation and frequency-domain identification of grey-box responses are established methods; what this revision adds is their use as an identifiability-aware reading rule and a residual autoregression (a staged regression with autoregressive errors) for a frozen, physics-structured forecast of submetered circuits, not either method.",
+    "verdict": "partially_justified",
+    "evidence": [
+      "significance:E10.a level T one_step pooled: assimilated vs mlp_data_only_simple (non-inferiority)",
+      "significance:E10.a level T day_ahead pooled: assimilated vs lightgbm (non-inferiority)",
+      "significance:E10.a level T one_step always_conditioned: assimilated vs mlp_data_only_simple (non-inferiority)",
+      "significance:E10.a level T day_ahead always_conditioned: assimilated vs lightgbm (non-inferiority)",
+      "significance:E9.a level T: reading rate, always-conditioned worlds",
+      "significance:E9.b level T: abstention rate, scheduled worlds",
+      "significance:E9.b level T: abstention rate, weather-independent worlds",
+      "significance:E10.a level P one_step Y1: assimilated vs lightgbm (non-inferiority)",
+      "significance:E10.a level C one_step pooled: assimilated vs lightgbm (non-inferiority)",
+      "Results/full-v18/e9.json",
+      "Results/full-v22/e10.json",
+      "significance:E12.a level T one_step pooled: assimilated vs Kalman grey-box (non-inferiority)",
+      "significance:E12.a level T day_ahead pooled: assimilated vs Kalman grey-box (non-inferiority)",
+      "significance:E14.a level T one_step pooled: assimilated vs Kalman grey-box with daily and weekly disturbance (non-inferiority)",
+      "significance:E14.a level T day_ahead pooled: assimilated vs Kalman grey-box with daily and weekly disturbance (non-inferiority)",
+      "significance:E14.b level T one_step pooled: assimilated vs regression with seasonal ARMA errors (non-inferiority)",
+      "significance:E14.b level T day_ahead pooled: assimilated vs regression with seasonal ARMA errors (non-inferiority)",
+      "significance:E14.c level T one_step pooled: assimilated vs tuned LightGBM (non-inferiority)",
+      "significance:E14.c level T day_ahead pooled: assimilated vs tuned LightGBM (non-inferiority)",
+      "Results/full-v23/e14.json"
+    ],
+    "rationale": "The protocol names the comparisons that could contradict the claim: E10.a against the strongest black box for the residual autoregression, and E9.b for the reading rule. At level T, the only blind level, both survive: the assimilated forecast is non-inferior within 1 pp in both modes, pooled and in the always-conditioned regime, and the rule abstains in every scheduled and weather-independent world while reading every always-conditioned one. The justification is partial because (i) the toy worlds come from the same single-capacitance family as the assimilated base, so level T favours it; (ii) at level P, not blind, H7a is not supported: the assimilated forecast is worse than LightGBM in every confirmatory case (Holm p 1.0); (iii) at level C H7a and H7b hold but the campus test block was examined before v18, so it is not blind; and (iv) on public and campus data the rule withholds the time constant everywhere, which is consistent with the claim but shows the rule's restraint, not a physical reading. Protocol v21 adds the closest established family as a comparator: at level T, blind, the frozen residual autoregression is non-inferior to a maximum-likelihood Kalman grey-box in both modes, and on the campus as well (not blind), while being about an order of magnitude cheaper to fit and exactly additive; on the public heat-pump houses the Kalman grey-box is better, which bounds the claim. Protocol v23 adds three stronger comparators (E14). At level T, blind, the residual autoregression is non-inferior to the Kalman grey-box with daily and weekly disturbance states and to the regression with seasonal ARMA errors on its own regressors, in both modes, so the joint and the classical estimation of the same structure do not beat it; it is not non-inferior to a LightGBM tuned by 50 Optuna trials (Holm p 1 in both modes, pooled NRMSE 5.33 against 11.34 one-step and 6.28 against 18.01 day-ahead). The E10.a parity holds against the untuned in-house black boxes only: the claim is narrowed to parity with established grey-box and statistical estimators of the same structure at a fraction of their fitting cost and with an exact explanation, not parity with a tuned black box, which keeps the justification partial."
+  },
+  "qualitative": [
+    {
+      "title": "E9 band-coherence map, levels P and C",
+      "kind": "interpretability",
+      "method": "Heat map of the mean coherence by period band (12-24 h, 1-3 d, 3-7 d, 7-28 d) for every public case and campus group, read from coherence_by_band in Results/full-v18/e9.json; row labels give the mean coherence beside the rule threshold max(null, linearity). Drawn with the target interpreter's matplotlib from the record values only.",
+      "figure": "Results/qualitative/e9_band_coherence_map.pdf",
+      "reading": "O5 and the NZERTF years carry a weather response mainly at 3 to 28 days (coherence 0.60 to 0.98), N2 mostly within the day (0.51 at 12-24 h). Four public cases (O5, Y1 heating, Y2 heating, Y2 cooling) exceed the coherence threshold on average, but none has a profile interval within a factor of four, so no time constant is read. The campus groups sit near the null in every band; only L rises at 3 to 28 days (0.24 to 0.28), and the scheduled groups A and C stay at 0.03 to 0.13. The interpretable output on the campus is this map, not a time constant. It illustrates; it does not replace the criteria."
+    },
+    {
+      "title": "E9 toy reading map, level T",
+      "kind": "interpretability",
+      "method": "Scatter of the mean coherence against the profile interval ratio of each of the 72 seeded worlds by kind, with the linearity threshold (0.448) and the largest interval ratio (4) as reference lines, from T.worlds in Results/full-v18/e9.json.",
+      "figure": "Results/qualitative/e9_toy_reading_map.pdf",
+      "reading": "The always-conditioned worlds sit apart, with coherence 0.75 to 0.94 and interval ratios 1.07 to 2.14, and are all read; the scheduled and weather-independent worlds stay below 0.2 coherence, under the linearity threshold, most with interval ratios far above 4, and are all withheld. The separation is wide on the toy; its transfer to measured data is not shown (A15)."
+    },
+    {
+      "title": "E11 covariance shares of the assimilated forecast",
+      "kind": "explainability",
+      "method": "Stacked bars of the covariance shares of the calendar, direct weather, thermal memory and assimilated correction in the forecast variation, per toy kind and campus group, one-step and day-ahead, from table in Results/full-v18/e11.json. The record holds summaries, not the hourly parts, so the stacked time series the protocol names could not be drawn.",
+      "figure": "Results/qualitative/e11_covariance_shares.pdf",
+      "reading": "At level T the weather term carries about 0.79 of the variation in the always-conditioned worlds and the calendar about 0.90 in the scheduled ones, the planted direction. On the campus the calendar dominates A and C (0.73 to 0.87); in S and L the weather term and the assimilated correction share the variation, and the thermal memory carries almost none. Described, not tested."
+    },
+    {
+      "title": "E11 level shift supplied by the thermal memory",
+      "kind": "explainability",
+      "method": "Grouped bars of the measured change of level between training and test beside the change the thermal memory supplies, per toy kind and campus group (one-step rows of table in Results/full-v18/e11.json; units as recorded).",
+      "figure": "Results/qualitative/e11_level_shift.pdf",
+      "reading": "In L the memory supplies nearly the whole measured shift (7.08 of 7.17) and in S about half (0.71 of 1.33); in A and C it supplies a shift of the wrong sign or size. The memory carries level, not variation, where it carries anything, and a seasonal change of activity would produce the same shift (A12)."
+    },
+    {
+      "title": "E12 comparator time constant beside the reading rule",
+      "kind": "interpretability",
+      "method": "Point and 95 % profile-likelihood interval of the Kalman grey-box time constant per public case and campus group, coloured by the E9 reading, from fits in Results/full-v22/e12.json.",
+      "figure": "Results/qualitative/e12_comparator_tau_vs_reading.pdf",
+      "reading": "Every public case and campus group is withdrawn by the reading rule, yet the likelihood returns narrow intervals near 4 to 6 h in L, S, N2, Y1 and O5 and wide ones in A, C and Y2: a confident likelihood is not a licensed physical reading, which is what the rule guards against."
+    },
+    {
+      "title": "E13 share of the excess over LightGBM by stratum, public houses",
+      "kind": "qualitative",
+      "method": "Share of the summed squared-error excess of the assimilated forecast over LightGBM against the share of the hours, for near-zero and switching hours, per public case and mode, from strata in Results/full-v21/e13.json.",
+      "figure": "Results/qualitative/e13_excess_shares_public.pdf",
+      "reading": "Near-zero heat-pump hours carry more of the excess than of the hours in Y1, N2 and O5, not in Y2; switching hours carry more in Y2 and in N2 day-ahead. A share above one means other strata carry negative excess."
+    }
+  ],
+  "qualitative_not_applicable": "",
+  "limitations": [
+    "The toy worlds of levels T in E9 and E10 come from the same single-capacitance 5R1C family as the assimilated arm and the reading rule, so level T favours them; the confirmatory verdicts of H6, H7a and H7b rest on that level.",
+    "The campus test block and the public test origins were examined before v18; their E9 and E10 readings are reported as not blind and carry no confirmatory weight.",
+    "E0-E8 are read here at level C only (Results/full-v17 holds the campus runs); the toy and public readings of the earlier protocol runs are not part of this discussion.",
+    "The thresholds of the measured-data experiments were fixed after the data audit had looked at the validation and test blocks, as the protocol declares.",
+    "Gate G0 fails in S, so H1 and H3a are not evaluable there; group C is unidentifiable under the v17 rule (h_w at its bound), which makes E3 inconclusive; the E3.c advantage of four groups is not claimed because the aggregate arm runs with an uncapped retention near one.",
+    "One-step and day-ahead black boxes use lagged consumption while the open-loop physics arm uses none, a declared information asymmetry; forecasts use the observed outdoor temperature over the horizon.",
+    "E11 records summaries only; the stacked hourly decomposition the protocol names cannot be drawn from the record. The E11 level-shift units are those of the record.",
+    "Framework seals without provenance (missingProvenance on the two framework seals) and the pre-existing effective_conductance_steady_load invariant gap are implementation-verification states, not results, and support no claim here.",
+    "Physics fits were computed per draw because the seed spread exceeded 1 per cent (E0), so the declared fit sharing was withdrawn.",
+    "E12: the Kalman grey-box carries a first-order disturbance and no daily or weekly one, while the assimilated arm reads the 24 h and 168 h lags; at level T and on the campus the comparison may partly be a comparison of disturbance models.",
+    "E13 strata and the balance-temperature grid were chosen after the public cases had been seen; the signature gains are descriptive.",
+    "No blind confirmation on measured data exists (A17); every measured result of E12 and E13 is evidence that is not blind.",
+    "E12: the refitted Kalman grey-box of public house O5 reaches a degenerate likelihood (variances and disturbance coefficient at their bounds) and an NRMSE above 1000 one-step; O5 is descriptive and carries no verdict, but its comparator numbers are not a usable grey-box reading.",
+    "The black-box baselines LightGBM and DLinear are in-house implementations with settings fixed before the first campus run; they deviate from the BuildingsBench implementation in normalisation, training schedule, lagged inputs and multi-step strategy (replications/REPLICATION.md), so their numbers are not a reproduction of the benchmark.",
+    "The hypothesis-level verdict of H5 uses an aggregation rule declared in v22 after the run; the group verdicts are the result and the rule only summarises them.",
+    "E14: the confirmatory verdict of H11 rests on toy worlds (seeds 93300-93311) whose disturbance structure is the generator's and whose model family is the PSAO's; levels P and C were examined before v23 and are not blind.",
+    "E14.c is the only tuned arm: 50 Optuna trials are a declared budget, not a guarantee that the search converged. The black boxes of E10 run with settings fixed before the first campus run and no tuning, so the E10.a non-inferiority to the strongest black box does not extend to a tuned black box, which E14.c measures as clearly better at level T.",
+    "The lag-1 and Newey-West sensitivity of the E10 and E12 rows was added after their run (protocol v23 declares it for E14 only) and is computed from the forecasts of the v22 re-run (Results/full-v22/serial-dependence.json); the one E12 toy unit without a checkpoint, always-93200, was recomputed in memory by the same deterministic code and reproduces the recorded tests exactly. It reports raw p-values beside the decisions and changes none of them."
+  ],
+  "next_steps": [
+    "Hand this discussion to the paper-reviewer in findings mode to refresh contribution_type, then take the G-NOVELTY decision (operator).",
+    "Frame the article for Energy and Buildings around the evidence: the reading rule that tells an operator when the weather physics can be trusted, the observer that matches a Kalman grey-box, the untuned black boxes and (E14) a seasonal Kalman grey-box and a SARIMAX regression at level T at a fraction of the cost with an exact explanation, without parity with a tuned black box, and the measured boundary on heat-pump houses.",
+    "Write the model card and the reproducibility checklist from these records; deposit the campus dataset at the end of the paper process and add its DOI to the data availability statement."
+  ],
+  "available_evidence": {
+    "figures": [],
+    "tables": [
+      "Results/full-v22/e12.json",
+      "Results/full-v21/e13.json",
+      "Results/significance_full.json",
+      "Results/summary.json",
+      "Results/full-v23/e14.json",
+      "Results/full-v22/serial-dependence.json"
+    ],
+    "qualitative": [
+      "Results/qualitative/e11_covariance_shares.pdf",
+      "Results/qualitative/e11_covariance_shares.png",
+      "Results/qualitative/e11_level_shift.pdf",
+      "Results/qualitative/e11_level_shift.png",
+      "Results/qualitative/e9_band_coherence_map.pdf",
+      "Results/qualitative/e9_band_coherence_map.png",
+      "Results/qualitative/e9_toy_reading_map.pdf",
+      "Results/qualitative/e9_toy_reading_map.png",
+      "Results/qualitative/e12_comparator_tau_vs_reading.pdf",
+      "Results/qualitative/e12_comparator_tau_vs_reading.png",
+      "Results/qualitative/e13_excess_shares_public.pdf",
+      "Results/qualitative/e13_excess_shares_public.png"
+    ],
+    "significance": [
+      "E1.a one-step scheduled: physics vs persistence",
+      "E1.a one-step scheduled: physics vs lightgbm",
+      "E1.a one-step scheduled: physics vs dlinear",
+      "E1.a one-step scheduled: physics vs mlp_data_only_simple",
+      "E1.a one-step scheduled: physics vs profile_cubic",
+      "E1.a one-step scheduled: physics vs seasonal_naive_168",
+      "E1.a one-step always_conditioned: physics vs persistence",
+      "E1.a one-step always_conditioned: physics vs lightgbm",
+      "E1.a one-step always_conditioned: physics vs dlinear",
+      "E1.a one-step always_conditioned: physics vs mlp_data_only_simple",
+      "E1.a one-step always_conditioned: physics vs profile_cubic",
+      "E1.a one-step always_conditioned: physics vs seasonal_naive_168",
+      "E2.a day-ahead scheduled: physics vs persistence",
+      "E2.a day-ahead scheduled: physics vs lightgbm",
+      "E2.a day-ahead scheduled: physics vs dlinear",
+      "E2.a day-ahead scheduled: physics vs mlp_data_only_simple",
+      "E2.a day-ahead scheduled: physics vs profile_cubic",
+      "E2.a day-ahead scheduled: physics vs seasonal_naive_168",
+      "E2.a day-ahead always_conditioned: physics vs persistence",
+      "E2.a day-ahead always_conditioned: physics vs lightgbm",
+      "E2.a day-ahead always_conditioned: physics vs dlinear",
+      "E2.a day-ahead always_conditioned: physics vs mlp_data_only_simple",
+      "E2.a day-ahead always_conditioned: physics vs profile_cubic",
+      "E2.a day-ahead always_conditioned: physics vs seasonal_naive_168",
+      "E3.a pooled",
+      "E3.c pooled",
+      "E3.d pooled",
+      "E3.b diagnostic: with prior vs without prior",
+      "E4.b alternative schedule group A: residual ACF at 12 h",
+      "E4.b alternative schedule group A: residual ACF at 24 h",
+      "E4.b alternative schedule group C: residual ACF at 12 h",
+      "E4.b alternative schedule group C: residual ACF at 24 h",
+      "E4.c alternative schedule group A all: off-schedule to class-hours median ratio",
+      "E4.c alternative schedule group C before_first_term: off-schedule to class-hours median ratio",
+      "E4.c alternative schedule group C non_term_days: off-schedule to class-hours median ratio",
+      "E4.c alternative schedule group C term_days: off-schedule to class-hours median ratio",
+      "E4.b nominal schedule group A: residual ACF at 12 h",
+      "E4.b nominal schedule group A: residual ACF at 24 h",
+      "E4.b nominal schedule group C: residual ACF at 12 h",
+      "E4.b nominal schedule group C: residual ACF at 24 h",
+      "E4.c nominal schedule group A all: off-schedule to class-hours median ratio",
+      "E4.c nominal schedule group C before_first_term: off-schedule to class-hours median ratio",
+      "E4.c nominal schedule group C non_term_days: off-schedule to class-hours median ratio",
+      "E4.c nominal schedule group C term_days: off-schedule to class-hours median ratio",
+      "E6.a band error: eta selected vs eta zero",
+      "E6.b hourly NRMSE non-inferiority: eta selected vs eta zero",
+      "E7.a pooled",
+      "E7.b pooled",
+      "E7.b group A",
+      "E7.c group A",
+      "E7.a group C",
+      "E7.b group C",
+      "E7.c group C",
+      "E7.b group L",
+      "E7.c group L",
+      "E7.a group S",
+      "E7.b group S",
+      "E7.c group S",
+      "E9.a level T: reading rate, always-conditioned worlds",
+      "E9.b level T: abstention rate, scheduled worlds",
+      "E9.b level T: abstention rate, weather-independent worlds",
+      "E9.c level T: coverage of the true time constant among read worlds",
+      "E10.a level C one_step pooled: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level C one_step always_conditioned: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level C one_step scheduled: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level C day_ahead pooled: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level C day_ahead always_conditioned: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level C day_ahead scheduled: assimilated vs lightgbm (non-inferiority)",
+      "E10.b level C one_step pooled: assimilated vs base without assimilation",
+      "E10.b level C one_step always_conditioned: assimilated vs base without assimilation",
+      "E10.b level C one_step scheduled: assimilated vs base without assimilation",
+      "E10.b level C day_ahead pooled: assimilated vs base without assimilation",
+      "E10.b level C day_ahead always_conditioned: assimilated vs base without assimilation",
+      "E10.b level C day_ahead scheduled: assimilated vs base without assimilation",
+      "E10.a level P one_step Y1: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level P one_step Y2: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level P one_step N2: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level P one_step O5: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level P day_ahead Y1: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level P day_ahead Y2: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level P day_ahead N2: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level P day_ahead O5: assimilated vs lightgbm (non-inferiority)",
+      "E10.b level P one_step Y1: assimilated vs base without assimilation",
+      "E10.b level P one_step Y2: assimilated vs base without assimilation",
+      "E10.b level P one_step N2: assimilated vs base without assimilation",
+      "E10.b level P one_step O5: assimilated vs base without assimilation",
+      "E10.b level P day_ahead Y1: assimilated vs base without assimilation",
+      "E10.b level P day_ahead Y2: assimilated vs base without assimilation",
+      "E10.b level P day_ahead N2: assimilated vs base without assimilation",
+      "E10.b level P day_ahead O5: assimilated vs base without assimilation",
+      "E10.a level T one_step pooled: assimilated vs mlp_data_only_simple (non-inferiority)",
+      "E10.a level T one_step always_conditioned: assimilated vs mlp_data_only_simple (non-inferiority)",
+      "E10.a level T one_step scheduled: assimilated vs mlp_data_only_simple (non-inferiority)",
+      "E10.a level T day_ahead pooled: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level T day_ahead always_conditioned: assimilated vs lightgbm (non-inferiority)",
+      "E10.a level T day_ahead scheduled: assimilated vs lightgbm (non-inferiority)",
+      "E10.b level T one_step pooled: assimilated vs base without assimilation",
+      "E10.b level T one_step always_conditioned: assimilated vs base without assimilation",
+      "E10.b level T one_step scheduled: assimilated vs base without assimilation",
+      "E10.b level T day_ahead pooled: assimilated vs base without assimilation",
+      "E10.b level T day_ahead always_conditioned: assimilated vs base without assimilation",
+      "E10.b level T day_ahead scheduled: assimilated vs base without assimilation"
+    ]
+  },
+  "contribution_type": {
+    "type": "Use-Inspired",
+    "why": "A design fitted to submetered campus circuits without indoor temperature: H9 (E9) supported at level T, with the time constant withheld on every real case; H10 and H12 (E10, E12) supported at level T and on the campus (not blind); H14 (E14) only partially supported: parity with the disturbance-augmented Kalman grey-box and SARIMAX at level T at seconds of fitting, none with a tuned LightGBM, none on measured data. H2 and H3 fail; heat-pump houses bound the claim. A cost- and explanation-bounded design, not a general method.",
+    "affinity": {
+      "Use-Inspired": {
+        "score": 72,
+        "why": "Real campus circuits without indoor temperature; the reading rule and the residual AR answer that observability and face non-ML grey-box and SARIMAX estimators as well as ML baselines, but a tuned LightGBM halves its error at level T (H14, E14.c), so the fit rests on cost and explanation."
+      },
+      "Negative Results": {
+        "score": 64,
+        "why": "H2 and H3 are not supported, H7 holds only in group S and H14 shows a tuned black box clearly beating the residual AR, with deeper analysis behind them (open loop, identifiability, disturbance models); but a tuned black box winning is not surprising and the paper is not framed as a refutation."
+      },
+      "Concept & Feasibility": {
+        "score": 45,
+        "why": "The positive verdicts rest on blind toy worlds of the residual autoregression's own model family; on measured data H14 holds for no comparator at levels P and C and H10 fails at level P, so support is partial, below this type's bar of strongly supported claims."
+      },
+      "General": {
+        "score": 30,
+        "why": "One campus and two public house sets; the residual autoregression loses to a tuned black box and, on the heat-pump houses, to the Kalman grey-box, so neither generality nor accuracy over prior work is shown."
+      },
+      "Theory": {
+        "score": 12,
+        "why": "The scale-free readings of (Ec. 26)-(Ec. 27) are a derivation used by E9, not a new theorem or proof technique."
+      }
+    }
+  },
+  "contribution_type_protocol": "experiments/experiments-experimental-protocol-for-a-physics-informed-5r1c-load-model-v23.md"
+}

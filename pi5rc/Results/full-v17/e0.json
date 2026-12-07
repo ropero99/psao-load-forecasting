@@ -1,0 +1,110 @@
+{
+ "code_stamp": "f00e5fc621",
+ "dataset": "campus",
+ "draws": 1,
+ "experiment": "e0",
+ "gate": {
+  "L": true,
+  "S": false
+ },
+ "groups": {
+  "A": {
+   "difference_pp": 1.0264925993837863,
+   "mae_profile": 1.271215949480182,
+   "mae_temperature": 1.2572138015014613,
+   "nrmse_profile": 81.8797269562026,
+   "nrmse_temperature": 80.85323435681882,
+   "rmse_profile": 1.996717287295851,
+   "rmse_temperature": 1.9716852605089614,
+   "verdict": "descriptive"
+  },
+  "C": {
+   "difference_pp": -6.886479659179869,
+   "mae_profile": 2.5992272051847283,
+   "mae_temperature": 2.7077512339515803,
+   "nrmse_profile": 85.84042801512965,
+   "nrmse_temperature": 92.72690767430952,
+   "rmse_profile": 3.3441563129271104,
+   "rmse_temperature": 3.6124385775732217,
+   "verdict": "descriptive"
+  },
+  "L": {
+   "difference_pp": 1.2961650667242104,
+   "mae_profile": 7.632792957512237,
+   "mae_temperature": 7.243123612080022,
+   "nrmse_profile": 23.915481546466157,
+   "nrmse_temperature": 22.619316479741947,
+   "rmse_profile": 9.373586568396371,
+   "rmse_temperature": 8.865559354465322,
+   "verdict": "gate passed"
+  },
+  "S": {
+   "difference_pp": 0.5584383794735857,
+   "mae_profile": 2.096328257974944,
+   "mae_temperature": 2.0616591455142497,
+   "nrmse_profile": 35.05317318979492,
+   "nrmse_temperature": 34.49473481032133,
+   "rmse_profile": 2.6350509649867644,
+   "rmse_temperature": 2.5930714961737684,
+   "verdict": "gate failed"
+  }
+ },
+ "physics_seed_sensitivity": {
+  "above_1_percent": true,
+  "fit_sharing": "per draw (the seed is part of the cache key)",
+  "max_over_all": 1.49997916968279,
+  "max_relative_spread": {
+   "aggregate": {
+    "aggregate": 0.0
+   },
+   "default": {
+    "A": 0.7810084663382999,
+    "C": 0.0,
+    "L": 0.0,
+    "S": 0.37154890556440623
+   },
+   "eta_1": {
+    "A": 1.49997916968279,
+    "C": 0.0,
+    "L": 0.0,
+    "S": 0.0009651959698544221
+   },
+   "no_prior": {
+    "A": 0.0,
+    "C": 0.0,
+    "L": 0.0,
+    "S": 0.0
+   },
+   "nominal_schedule": {
+    "A": 1.1426110359214674,
+    "C": 0.0007447554790463383
+   },
+   "prior_tau_2.5h": {
+    "L": 0.0,
+    "S": 0.0
+   },
+   "single_damping": {
+    "A": 0.7776220536031135,
+    "C": 0.0
+   }
+  },
+  "seeds": [
+   1297353400,
+   1181570229,
+   955475868
+  ],
+  "threshold": 0.01
+ },
+ "scale": {
+  "bootstrap_repetitions": 2000,
+  "repetitions": 5,
+  "seeds": [
+   42,
+   1337,
+   2026,
+   9999
+  ]
+ },
+ "seconds": 208.27902447299857,
+ "workers": 12
+}

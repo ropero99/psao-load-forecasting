@@ -1,0 +1,23 @@
+{
+  "run": "pi5rc-v18 at bcbe65506a80afcc111e78b81989e6f73db1f542: exact additive explanation of the day-ahead PSAO forecast over the median week (E14 full-v23) and per-bin multiple coherence against the reading-rule threshold (E9 full-v18), from Results/illustrative/representation.json",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2945c2dc80b59518648bd22a285145622f052eac7fb2797f2800136172fc6350"
+  },
+  "inputs": [
+    {
+      "path": "pi5rc/Results/illustrative/representation.json",
+      "sha256": "0aca3cb7b48db0cbbf936edfeb119ec177cf549b42b10179e53fc6d04c1d217a"
+    },
+    {
+      "path": "pi5rc/Results/full-v18/e9.json",
+      "sha256": "088e6a6f16df0b4d22fd485d765114c3c41f2f5b56f409143c93f4427c5070bf"
+    },
+    {
+      "path": "pi5rc/Results/full-v23/e14.json",
+      "sha256": "36090b6f2b4b5f40cfdf55fd7246096c4149a784c3dd7c30d44e2f019e8b28b2"
+    }
+  ],
+  "figureKind": "plot",
+  "printedWidthFraction": 1.0
+}
