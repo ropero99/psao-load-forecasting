@@ -10,7 +10,7 @@ abstract: >-
   with a coherence reading rule and an exact additive explanation of each forecast.
 authors:
   - family-names: "Ropero Lozano"
-    given-names: "José Luis"
+    given-names: "Jose Luis"
     orcid: "https://orcid.org/0009-0007-9670-6057"
     affiliation: "Universidad Nacional de Colombia"
   - family-names: "Montes-Monsalve"
@@ -34,7 +34,7 @@ references:
     title: "Hourly circuit-level energy and outdoor temperature of a group of university buildings in a warm climate (2024-10-01 to 2025-06-30)"
     authors:
       - family-names: "Ropero Lozano"
-        given-names: "José Luis"
+        given-names: "Jose Luis"
       - family-names: "Montes-Monsalve"
         given-names: "Jorge Iván"
       - family-names: "Álvarez-Meza"
